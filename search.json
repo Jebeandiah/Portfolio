@@ -1,0 +1,79 @@
+[
+  {
+    "objectID": "projects.html",
+    "href": "projects.html",
+    "title": "Projects",
+    "section": "",
+    "text": "Magnetic Levitator\n\n\n\n\n\n\n\n\nDec 8, 2026\n\n\n\n\n\nNo matching items"
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Ben Lertwachara",
+    "section": "",
+    "text": "I’m Ben Lertwachara and I am a CS major at Harvey Mudd College"
+  },
+  {
+    "objectID": "projects/maglev/maglev.html",
+    "href": "projects/maglev/maglev.html",
+    "title": "Magnetic Levitator",
+    "section": "",
+    "text": "I built a magnetic levitator that suspends a permanent magnet beneath an electromagnet. An FPGA estimates the magnet’s position from Hall sensor readings and adjusts the electromagnet’s current through PWM. A browser interface lets me change the target height, tune the controller, and watch the magnet respond."
+  },
+  {
+    "objectID": "projects/maglev/maglev.html#overview",
+    "href": "projects/maglev/maglev.html#overview",
+    "title": "Magnetic Levitator",
+    "section": "",
+    "text": "I built a magnetic levitator that suspends a permanent magnet beneath an electromagnet. An FPGA estimates the magnet’s position from Hall sensor readings and adjusts the electromagnet’s current through PWM. A browser interface lets me change the target height, tune the controller, and watch the magnet respond."
+  },
+  {
+    "objectID": "projects/maglev/maglev.html#levitation-demo",
+    "href": "projects/maglev/maglev.html#levitation-demo",
+    "title": "Magnetic Levitator",
+    "section": "Levitation demo",
+    "text": "Levitation demo"
+  },
+  {
+    "objectID": "projects/maglev/maglev.html#how-the-feedback-loop-works",
+    "href": "projects/maglev/maglev.html#how-the-feedback-loop-works",
+    "title": "Magnetic Levitator",
+    "section": "How the feedback loop works",
+    "text": "How the feedback loop works\nWe place two DRV5056 Hall-effect sensors at symmetric points in the electromagnet’s field. The sensors see roughly the same field from the coil, so subtracting their readings suppresses the coil’s contribution and leaves a signal that varies with the suspended magnet’s position.\nAn MCP3204 12-bit ADC digitizes both sensor outputs. The UPduino v3.1’s iCE40UP5K FPGA reads the samples over SPI, subtracts them, and uses a calibration curve to convert the difference into an estimated position. A PID controller on the FPGA compares that estimate with the target position and uses the error to update the PWM duty cycle.\nThe PWM signal controls an IRLZ44N MOSFET that switches current through the electromagnet. Changing the duty cycle changes the average coil current and therefore the force pulling the magnet upward. The FPGA repeats this loop to hold the magnet at the target position.\n\n\n\nSystem block diagram showing the Hall sensors, ADC, FPGA, and coil driver in the feedback loop, with a separate path to the browser through the STM32 and ESP32."
+  },
+  {
+    "objectID": "projects/maglev/maglev.html#hall-sensor-calibration-and-position-resolution",
+    "href": "projects/maglev/maglev.html#hall-sensor-calibration-and-position-resolution",
+    "title": "Magnetic Levitator",
+    "section": "Hall sensor calibration and position resolution",
+    "text": "Hall sensor calibration and position resolution\n\nFitting the measured response\nI moved the magnet to known distances and recorded the difference between the two Hall sensor readings, v_diff. Let \\(x\\) be that difference in ADC counts and \\(d\\) be the corresponding distance in millimeters. A power-law fit to the measurements gave this calibration model.\n\\[\nd(x) = 165x^{-0.213}\n\\]\n\n\n\nMeasured positions from 30 to 55 mm and the fitted power law.\n\n\n\n\nSimplifying the calibration for the FPGA\nThe power law was useful in Python, but evaluating a fractional exponent in FPGA logic would have made the conversion more complex. I used NumPy to sample the power-law curve and SciPy’s curve_fit to fit three coefficients by minimizing the squared distance error across those samples. The simpler model uses an addition in the denominator, one division, and an output offset.\n\\[\n\\hat d(x) = a + \\frac{b}{x+c}\n\\]\nOne fit from the comparison plot was\n\\[\n\\hat d(x) = 27.7109 + \\frac{11101.0265}{x + 204.1543}.\n\\]\n\n\n\nPower-law and reciprocal calibration curves compared over the same range of differential ADC readings.\n\n\nFor the FPGA, I scaled and quantized the coefficients so the same calculation could run with integer arithmetic. Scaling the output multiplies both \\(a\\) and \\(b\\) by the same factor while \\(c\\) stays in input-count units. The pipelined divider evaluates the reciprocal term on the incoming sensor readings before the PID update."
+  },
+  {
+    "objectID": "projects/maglev/maglev.html#fpga-implementation",
+    "href": "projects/maglev/maglev.html#fpga-implementation",
+    "title": "Magnetic Levitator",
+    "section": "FPGA implementation",
+    "text": "FPGA implementation\nThe FPGA handles acquisition, position conversion, PID, and PWM in SystemVerilog. The relationship between magnetic field and distance is nonlinear, so I used a calibration curve to turn the Hall readings into a position estimate. The conversion module uses pipelined division, and its valid signal tells the PID controller when a new estimate is ready.\nI used the iCE40UP5K’s DSP blocks for arithmetic in the controller. The output is clamped to the 8-bit PWM range so that a large correction saturates at the duty-cycle limit. The FPGA also reports its active PID gains and an applied request ID, which lets the interface confirm that a gain update took effect.\n\n\n\nFPGA top-level block diagram showing the ADC SPI interface, pipelined position conversion, PID controller, PWM generator, and MCU interface."
+  },
+  {
+    "objectID": "projects/maglev/maglev.html#mechanical-assembly-and-power-stage",
+    "href": "projects/maglev/maglev.html#mechanical-assembly-and-power-stage",
+    "title": "Magnetic Levitator",
+    "section": "Mechanical assembly and power stage",
+    "text": "Mechanical assembly and power stage\nThe mechanical assembly positions the electromagnet above the gap where the permanent magnet floats. The FPGA’s PWM signal drives an IRLZ44N low-side MOSFET, which switches current through the coil. A flyback diode gives the coil current a path when the MOSFET switches off.\n\n\n\nCAD rendering of the electromagnet and mounting bracket.\n\n\n\n\n\nPower-stage schematic showing the FPGA PWM output, MOSFET switch, coil, and flyback diode."
+  },
+  {
+    "objectID": "projects/maglev/maglev.html#web-interface",
+    "href": "projects/maglev/maglev.html#web-interface",
+    "title": "Magnetic Levitator",
+    "section": "Web interface",
+    "text": "Web interface\nThe STM32L432KC uses SPI with DMA to exchange commands and telemetry with the FPGA. It communicates over UART with an ESP32, which hosts the browser interface on a local Wi-Fi access point. The interface supports height setpoints, live PID tuning, position plots, and CSV export. The FPGA runs the feedback loop independently of browser traffic."
+  },
+  {
+    "objectID": "projects/maglev/maglev.html#result",
+    "href": "projects/maglev/maglev.html#result",
+    "title": "Magnetic Levitator",
+    "section": "Result",
+    "text": "Result\nThe system holds the magnet in the air with small oscillations, and I can change its levitation height from the browser. Live tuning lets me adjust the PID gains and see how the magnet responds to a new target in the position plot."
+  }
+]
