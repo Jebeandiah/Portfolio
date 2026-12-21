@@ -1,5 +1,5 @@
 ---
-title: "Benjamin Lertwachara Portfolio"
+title: "Ben Lertwachara"
 image: images/headshot.jpg
 about:
     template: jolla

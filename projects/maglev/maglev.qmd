@@ -1,0 +1,89 @@
+---
+title: "Magnetic Levitator"
+# description: "An FPGA-controlled magnetic levitator with a web interface for adjusting height and tuning PID gains."
+date: "2026-12-08"
+published-title: "Date"
+categories: [FPGA, Controls, Embedded Systems]
+image: images/thumbnail.jpg
+image-alt: "A cylindrical magnet suspended beneath the levitator coil"
+---
+## Overview
+
+I built a magnetic levitator that suspends a permanent magnet beneath an electromagnet. An FPGA estimates the magnet's position from Hall sensor readings and adjusts the electromagnet's current through PWM. A browser interface lets me change the target height, tune the controller, and watch the magnet respond.
+
+<!-- ![The prototype suspending a cylindrical magnet beneath its electromagnet.](images/thumbnail.jpg){width=65% fig-alt="A cylindrical magnet floating below a copper coil and a blue Hall sensor mount."} -->
+
+## Levitation demo
+
+{{< video https://www.youtube.com/embed/t9LONiImMSc title="Magnetic levitator demo" >}}
+
+<!-- [Watch the levitation demo on YouTube](https://youtu.be/t9LONiImMSc) -->
+
+## How the feedback loop works
+
+We place two DRV5056 Hall-effect sensors at symmetric points in the electromagnet’s field. The sensors see roughly the same field from the coil, so subtracting their readings suppresses the coil’s contribution and leaves a signal that varies with the suspended magnet’s position.
+
+An MCP3204 12-bit ADC digitizes both sensor outputs. The UPduino v3.1’s iCE40UP5K FPGA reads the samples over SPI, subtracts them, and uses a calibration curve to convert the difference into an estimated position. A PID controller on the FPGA compares that estimate with the target position and uses the error to update the PWM duty cycle.
+
+The PWM signal controls an IRLZ44N MOSFET that switches current through the electromagnet. Changing the duty cycle changes the average coil current and therefore the force pulling the magnet upward. The FPGA repeats this loop to hold the magnet at the target position.
+
+![System block diagram showing the Hall sensors, ADC, FPGA, and coil driver in the feedback loop, with a separate path to the browser through the STM32 and ESP32.](images/full-system_block.png){fig-alt="Signal flow from two Hall sensors through the ADC and FPGA to the electromagnet, with the FPGA also connected to the browser through an STM32 and ESP32."}
+
+## Hall sensor calibration and position resolution
+
+### Fitting the measured response
+
+I moved the magnet to known distances and recorded the difference between the two Hall sensor readings, `v_diff`. Let $x$ be that difference in ADC counts and $d$ be the corresponding distance in millimeters. A power-law fit to the measurements gave this calibration model.
+
+$$
+d(x) = 165x^{-0.213}
+$$
+
+![Measured positions from 30 to 55 mm and the fitted power law.](images/initial-cal-curve.png){fig-alt="Six measured distances plotted against differential ADC counts, with a fitted curve that falls steeply at low counts and flattens at high counts."}
+
+
+### Simplifying the calibration for the FPGA
+
+The power law was useful in Python, but evaluating a fractional exponent in FPGA logic would have made the conversion more complex. I used NumPy to sample the power-law curve and SciPy's `curve_fit` to fit three coefficients by minimizing the squared distance error across those samples. The simpler model uses an addition in the denominator, one division, and an output offset.
+
+$$
+\hat d(x) = a + \frac{b}{x+c}
+$$
+
+One fit from the comparison plot was
+
+$$
+\hat d(x) = 27.7109 + \frac{11101.0265}{x + 204.1543}.
+$$
+
+![Power-law and reciprocal calibration curves compared over the same range of differential ADC readings.](images/simple_cal_curve.png){fig-alt="Both curves decrease as the ADC count rises, with small differences across the plotted range. Horizontal reference lines mark 30 and 70 mm."}
+
+For the FPGA, I scaled and quantized the coefficients so the same calculation could run with integer arithmetic. Scaling the output multiplies both $a$ and $b$ by the same factor while $c$ stays in input-count units. The pipelined divider evaluates the reciprocal term on the incoming sensor readings before the PID update.
+
+## FPGA implementation
+
+The FPGA handles acquisition, position conversion, PID, and PWM in SystemVerilog. The relationship between magnetic field and distance is nonlinear, so I used a calibration curve to turn the Hall readings into a position estimate. The conversion module uses pipelined division, and its valid signal tells the PID controller when a new estimate is ready.
+
+I used the iCE40UP5K's DSP blocks for arithmetic in the controller. The output is clamped to the 8-bit PWM range so that a large correction saturates at the duty-cycle limit. The FPGA also reports its active PID gains and an applied request ID, which lets the interface confirm that a gain update took effect.
+
+![FPGA top-level block diagram showing the ADC SPI interface, pipelined position conversion, PID controller, PWM generator, and MCU interface.](images/fpga-block.png){fig-alt="FPGA datapath from ADC SPI to position conversion, PID, and PWM, with an MCU interface for telemetry, setpoints, and gain updates."}
+
+## Mechanical assembly and power stage
+
+The mechanical assembly positions the electromagnet above the gap where the permanent magnet floats. The FPGA's PWM signal drives an IRLZ44N low-side MOSFET, which switches current through the coil. A flyback diode gives the coil current a path when the MOSFET switches off.
+
+![CAD rendering of the electromagnet and mounting bracket.](images/cad-render.png){width=55% fig-alt="Blue mounting bracket and cylindrical electromagnet beneath a gray top plate."}
+
+![Power-stage schematic showing the FPGA PWM output, MOSFET switch, coil, and flyback diode.](images/power_block.png){fig-alt="Schematic of an IRLZ44N low-side switch driving the electromagnet coil with a flyback diode."}
+
+## Web interface
+
+The STM32L432KC uses SPI with DMA to exchange commands and telemetry with the FPGA. It communicates over UART with an ESP32, which hosts the browser interface on a local Wi-Fi access point. The interface supports height setpoints, live PID tuning, position plots, and CSV export. The FPGA runs the feedback loop independently of browser traffic.
+
+{{< video https://www.youtube.com/embed/uDLUqvgr6gI title="Web interface height-control demo" aspect-ratio="9x16" width="320" >}}
+
+<!-- [Watch the web interface demo on YouTube](https://youtube.com/shorts/uDLUqvgr6gI) -->
+
+## Result
+
+The system holds the magnet in the air with small oscillations, and I can change its levitation height from the browser. Live tuning lets me adjust the PID gains and see how the magnet responds to a new target in the position plot.
