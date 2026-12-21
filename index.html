@@ -176,12 +176,19 @@ window.Quarto = {
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
         <nav id="TOC" role="doc-toc" class="toc-active">
     <h2 id="toc-title">On this page</h2>
+   
   <ul>
   <li><a href="#featured-projects" id="toc-featured-projects" class="nav-link active" data-scroll-target="#featured-projects">Featured Projects</a></li>
+  <li><a href="#experience" id="toc-experience" class="nav-link" data-scroll-target="#experience">Experience</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+
+
 <div class="quarto-about-jolla">
   <img src="images/headshot.jpg" class="about-image
   round " style="height: 15em; width: 15em;">
@@ -191,10 +198,22 @@ window.Quarto = {
 </div>
 <div class="quarto-title-meta">
   </div>
-</header><main class="content" id="quarto-document-content">
-
+</header><div id="profile">
 <p>I’m Ben Lertwachara, a computer science major at Harvey Mudd College. I’m interested in computer science, math, physics, and engineering, especially where they come together in robotics, embedded systems, and control. I enjoy modeling how a physical system behaves, implementing that model in software, and testing it on hardware. I’m also curious about how machine learning can help model or control systems whose behavior is difficult to describe from first principles. I’m also interested in quantum computing because it brings together computer science, math, physics, and engineering, from designing quantum algorithms to controlling the hardware that runs them.</p>
-<p>During my embedded software internship at <a href="https://www.neon.aero/#mission">Neon Aero</a>, I developed and tested fault-management firmware in C for TI C2000 actuator controllers and built a Python tool that generated C source and headers from Excel fault definitions. I also wrote an SPI rotary encoder driver and used least-squares ellipse fitting to calibrate Hall-effect sensors for field-oriented motor control. In hardware tests against a reference encoder, the calibration reduced maximum angle error by about 75%. I worked with electrical and mechanical teammates on data capture for the actuator test bench.</p>
+</div> 
+  <hr class="about-sep">
+   <div class="about-links">
+  <a href="https://www.linkedin.com/in/benjamin-lertwachara-0b8251288/" class="about-link" rel="" target="">
+    <i class="bi bi-linkedin"></i>
+     <span class="about-link-text">LinkedIn</span>
+  </a>
+  <a href="https://github.com/jebeandiah" class="about-link" rel="" target="">
+    <i class="bi bi-github"></i>
+     <span class="about-link-text">GitHub</span>
+  </a>
+</div>
+</div>
+
 <section id="featured-projects" class="level2">
 <h2 data-anchor-id="featured-projects">Featured Projects</h2>
 <div id="listing-featured-projects" class="quarto-listing quarto-listing-container-grid">
@@ -218,24 +237,17 @@ I built a magnetic levitator that suspends a permanent magnet beneath an electro
 </div>
 <div class="listing-no-matching d-none">No matching items</div>
 </div>
-<!-- [Link to Github](https://github.com/jebeandiah) -->
+</section>
+<section id="experience" class="level2">
+<h2 data-anchor-id="experience">Experience</h2>
+<p>During my embedded software internship at <a href="https://www.neon.aero/#mission">Neon Aero</a>, I developed and tested fault-management firmware in C for TI C2000 actuator controllers and built a Python tool that generated C source and headers from Excel fault definitions. I also wrote an SPI rotary encoder driver and used least-squares ellipse fitting to calibrate Hall-effect sensors for field-oriented motor control. In hardware tests against a reference encoder, the calibration reduced maximum angle error by about 75%. I worked with electrical and mechanical teammates on data capture for the actuator test bench.</p>
+
+
 
 
 </section>
-</main> 
-  <hr class="about-sep">
-   <div class="about-links">
-  <a href="https://www.linkedin.com/in/benjamin-lertwachara-0b8251288/" class="about-link" rel="" target="">
-    <i class="bi bi-linkedin"></i>
-     <span class="about-link-text">LinkedIn</span>
-  </a>
-  <a href="https://github.com/jebeandiah" class="about-link" rel="" target="">
-    <i class="bi bi-github"></i>
-     <span class="about-link-text">Github</span>
-  </a>
-</div>
-</div>
- <!-- /main -->
+
+</main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const isCodeAnnotation = (el) => {
@@ -302,7 +314,7 @@ I built a magnetic levitator that suspends a permanent magnet beneath an electro
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/Jebeandiah\.github\.io\/Portfolio-Website\/");
+        var filterRegex = new RegExp("https:\/\/Jebeandiah\.github\.io\/Portfolio\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }

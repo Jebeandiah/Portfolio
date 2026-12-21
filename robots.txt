@@ -1,1 +1,1 @@
-Sitemap: https://Jebeandiah.github.io/Portfolio-Website/sitemap.xml
+Sitemap: https://Jebeandiah.github.io/Portfolio/sitemap.xml
