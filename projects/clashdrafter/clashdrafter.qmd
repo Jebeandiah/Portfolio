@@ -1,0 +1,44 @@
+---
+title: "Clash Royale Drafting Neural Net"
+# description: "A PyTorch model that scores Clash Royale Mega Draft picks using battle data and the current draft state."
+date: "2026-10-08"
+published-title: "Date"
+categories: [Machine Learning, Python, PyTorch]
+image: images/thumbnail.webp
+---
+
+## Overview
+
+I led a three-person team building a neural network to recommend card picks in Clash Royale’s Mega Draft mode. In Mega Draft, two players build their decks from a shared pool. Every pick changes both the decks and the cards available on later turns. I wanted the picker to evaluate a card in the context of the two decks and the remaining pool.
+
+[View the project repository on GitHub](https://github.com/Jebeandiah/Clash-Royale-Draft-Picker)
+
+## Command-line demo
+
+{{< video https://www.youtube.com/embed/2XvhaoJLumg title="Clash Royale Mega Draft command-line demo" >}}
+
+<!-- [Watch the demo on YouTube](https://youtu.be/54LcCHzfFfM) -->
+
+## Collecting and preparing battle data
+
+I built an asynchronous Python crawler using `asyncio` and `aiohttp`. Starting from a ranked clan, its workers fetched member battle logs through the Clash Royale API, filtered for draft battles, and discovered new clans through opponents. SQLite tracked the crawler’s progress and stored the battle records. A key based on the battle timestamp and sorted player tags prevented the same battle from being stored twice when it appeared in multiple logs.
+
+I represented decks as binary vectors, with one entry per card, and packed those vectors into SQLite blobs for storage. The completed-deck model learned from a signed target derived from tower health. Swapping the two decks and negating the target gave the model another example of the same matchup from the opposite perspective.
+
+## Neural network design
+
+### Scoring completed decks
+
+I trained a PyTorch model with a shared deck encoder. The same network converts each deck’s card vector into a 64-dimensional embedding. A multilayer perceptron takes the two embeddings and predicts a signed matchup score. I trained this version with mean squared error against the tower-health target.
+
+### Scoring a draft in progress
+
+For live picks, I built a model that takes the current picker’s deck, the opponent’s deck, the remaining pool, and the draft stage. One version encoded the three card sets as 116-entry binary vectors and the stage as a nine-entry one-hot vector, for 357 inputs. The stage gives the model information about how far along the draft is, while the pool tells it what options remain. In later iterations, I added features describing elixir costs and the distribution of card types in a deck.
+
+## How the picker chooses a card
+
+On each turn, the command-line picker creates a hypothetical draft state for every legal pick by moving the candidate card from the pool into the current player’s deck. It scores those states in one batched inference call and recommends the card with the highest score. I also experimented with a shallow search that considers the opponent’s next response. The interface supports both human-versus-model and model-versus-model drafts.
+
+## Result
+
+In a blind comparison after the feature updates, we rated the model’s picks about as highly as our own. The comparison measured how sound the picks looked to us. Measuring their effect on win rate would require playing out the resulting decks.

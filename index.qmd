@@ -17,12 +17,17 @@ listing:
   grid-columns: 2
   contents:
     - projects/maglev/maglev.qmd
+    - projects/valotracker/valotracker.qmd
+    - projects/bicopter/bicopter.qmd
+    - projects/3dgame/3dgame.qmd
+
   fields: [image, title, description]
 ---
 
 ::: {#profile}
 I'm Ben Lertwachara, a computer science major at Harvey Mudd College. I'm interested in computer science, math, physics, and engineering, especially where they come together in robotics, embedded systems, and control. I enjoy modeling how a physical system behaves, implementing that model in software, and testing it on hardware. I'm also curious about how machine learning can help model or control systems whose behavior is difficult to describe from first principles. I'm also interested in quantum computing because it brings together computer science, math, physics, and engineering, from designing quantum algorithms to controlling the hardware that runs them.
 :::
+
 
 ## Featured Projects
 
@@ -32,3 +37,11 @@ I'm Ben Lertwachara, a computer science major at Harvey Mudd College. I'm intere
 ## Experience
 
 During my embedded software internship at [Neon Aero](https://www.neon.aero/#mission), I developed and tested fault-management firmware in C for TI C2000 actuator controllers and built a Python tool that generated C source and headers from Excel fault definitions. I also wrote an SPI rotary encoder driver and used least-squares ellipse fitting to calibrate Hall-effect sensors for field-oriented motor control. In hardware tests against a reference encoder, the calibration reduced maximum angle error by about 75%. I worked with electrical and mechanical teammates on data capture for the actuator test bench.
+
+
+## Relevant Coursework
+
+- **Computer Science** · Computer Systems, Data Structures, Algorithms
+- **Math** · Linear Algebra, Probability & Statistics
+- **Physics** · Quantum Information, Electromagnetics & Optics
+- **Engineering** · Digital Electronics and Computer Architecture, FPGA & Microprocessor Based Systems, Engineering Systems

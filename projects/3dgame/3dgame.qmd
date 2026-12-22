@@ -1,0 +1,43 @@
+---
+title: "3D Python Game"
+# description: "A planet traversal game built in Python with custom 3D rendering, spherical gravity, and surface movement."
+date: "2025-05-05"
+published-title: "Date"
+categories: [Game Development, Computer Graphics, Linear Algebra]
+image: images/thumbnail.png
+---
+
+## Overview
+
+For an open-ended linear algebra project, I worked on a team of four to build a 3D game where the player walks around small planets and jumps between them. I implemented most of the rendering, physics, and gameplay systems in Python using NumPy and Pygame. My teammates contributed to the level design.
+
+[View the source on GitHub](https://github.com/Jebeandiah/math73project)
+
+## Gameplay demo
+
+{{< video https://www.youtube.com/embed/ML8HnGlWHRI title="3D Python planet traversal gameplay demo" >}}
+
+<!-- [Watch the demo on YouTube](https://youtu.be/ML8HnGlWHRI) -->
+
+## Rendering 3D with Pygame
+
+I used Pygame to draw the game and implemented the 3D camera and perspective projection in Python. The renderer transforms points from world coordinates into the camera’s coordinate system using the camera’s position and orientation. Perspective projection then maps those points onto the screen, so objects appear smaller as they move farther from the camera.
+
+## Walking around a planet
+
+On a spherical planet, the player’s local up direction points away from the center and changes as they move. At each position I compute a new up vector and project the player’s movement onto the tangent plane, keeping it parallel to the local surface. For a movement vector $\mathbf{v}$ and a unit up vector $\hat{\mathbf{n}}$, that projection is
+
+$$
+\mathbf{v}_{\mathrm{tangent}}
+= \mathbf{v} - (\mathbf{v} \cdot \hat{\mathbf{n}})\hat{\mathbf{n}}.
+$$
+
+The dot product gives the component along the radial direction. Subtracting it leaves the part that runs along the surface. I used the radial and tangent directions together with a cross product to construct a local orientation basis. This let me update which way was up without steering the player off their intended heading as they walked around the planet.
+
+## Jumping between planets
+
+In the air, I updated the player’s orientation as the direction to the planet changed. On landing, I projected the previous camera-forward direction onto the new surface’s tangent plane. That gave the player a forward direction consistent with their view just before contact, while aligning their up direction to the planet they landed on.
+
+## Result
+
+The finished game lets players walk around spherical planets and jump between them. Building the camera and movement math together gave me a way to see how coordinate changes, projections, and rotation matrices affect what the player sees and how the controls feel.

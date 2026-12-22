@@ -1,0 +1,4 @@
+command line demo video: https://youtu.be/UE4NFIHjv5c
+
+repository: https://github.com/Jebeandiah/Clash-Royale-Draft-Picker
+

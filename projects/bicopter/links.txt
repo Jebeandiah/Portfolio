@@ -1,0 +1,7 @@
+single rotor vectoring demo video: https://www.youtube.com/watch?v=SoXM3w-JpvY
+
+full system restrained test demo (before simplifying pcb): https://www.youtube.com/watch?v=3zJ-cKS0SPw
+
+reepository: https://github.com/Jebeandiah/Underactuated-Bicopter
+
+

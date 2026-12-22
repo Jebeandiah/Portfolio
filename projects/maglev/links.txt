@@ -1,0 +1,5 @@
+cool demo video: https://youtu.be/t9LONiImMSc
+
+web interface short demo video: https://youtube.com/shorts/uDLUqvgr6gI
+
+repository: https://github.com/ENGR155/macroprocessors

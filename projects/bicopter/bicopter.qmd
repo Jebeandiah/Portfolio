@@ -1,0 +1,67 @@
+---
+title: "Underactuated Bicopter"
+# description: "A two-rotor prototype that vectors thrust through motor torque modulation and high-rate rotor-angle feedback."
+date: "2024-07-05"
+published-title: "Date"
+categories: [Robotics, Controls, Embedded Systems]
+image: images/thumbnail.png
+---
+
+## Overview
+
+I built a bicopter prototype to explore whether two motors could control both the magnitude and direction of thrust. Each rotor has a hinged propeller assembly. By varying motor torque in sync with the rotor’s angular position, I could tilt the rotor’s thrust direction without a separate tilt actuator. I designed and 3D printed the rotors and structural components, wrote the control firmware in C++, and designed a custom PCB in KiCad.
+
+[View the project repository on GitHub](https://github.com/Jebeandiah/Underactuated-Bicopter)
+
+## Rotor assembly CAD
+
+I designed the rotor assembly around a hinged propeller mount. The CAD render shows the central pivot and the mounting tabs on either side. The hinge allows the propeller assembly to tilt relative to the motor’s rotation axis. By varying motor torque at a particular point in each revolution, the controller can use that freedom of motion to steer the thrust.
+
+![CAD render of the hinged rotor assembly.](images/cadrenderofrotorassembly.png){fig-alt="CAD render of the bicopter rotor assembly showing a central pivot inside the outer frame and mounting tabs on both sides."}
+
+## Single-rotor thrust vectoring
+
+{{< video https://www.youtube.com/embed/SoXM3w-JpvY title="Single-rotor thrust vectoring demo" >}}
+
+The controller uses a magnetic rotary encoder to track the rotor through each revolution. It times the torque modulation to the rotor angle so the hinged assembly tilts in the commanded direction. This makes feedback timing important: the controller needs a current angle estimate to apply the correction at the intended point in the rotation.
+
+## Flight controller and rotor controller
+
+I used two Teensy microcontrollers so the rotor feedback loop could run faster than the main flight-control loop. The primary Teensy runs a modified version of dRehmFlight with Madgwick attitude estimation and CRSF support for radio input. It sends throttle, roll, pitch, and yaw outputs over a framed serial link to the second Teensy. The second controller reads the rotor encoders and translates those outputs into motor commands for the two rotors.
+
+My initial rotor feedback loop ran at about 500 Hz and was largely limited by communication with the AS5600 encoders over I²C. I switched to MT6835 encoders over SPI and moved rotor processing onto a dedicated Teensy. The rotor loop then ran above 5 kHz while the main flight-control loop continued at about 2 kHz.
+
+### How the motor mixing works
+
+Both motors use the same throttle baseline $T$ (`thro_des`). The mixer combines the roll output $R$ and yaw output $Y$ with opposite yaw signs on the two rotors. It uses the pitch output $P$ as the other component when calculating each rotor’s modulation phase.
+
+$$
+\phi_0 = \operatorname{atan2}(P, R-Y),
+\qquad
+\phi_1 = \operatorname{atan2}(P, R+Y).
+$$
+
+Let $n_0$ and $n_1$ be the encoder counts, $k=0.00153398078$ radians per count, and $A_0$ and $A_1$ be the modulation amplitudes (`PID_total0` and `PID_total1`). The feed-forward terms are
+
+$$
+\begin{aligned}
+u_0 &= T - A_0\sin(kn_0 + 4.95 + \phi_0),\\
+u_1 &= T - A_1\sin(kn_1 + 4.40 + \phi_1).
+\end{aligned}
+$$
+
+The encoder term makes the correction repeat once per revolution. The fixed phase offsets are specific to each rotor, while the $\operatorname{atan2}$ terms shift the correction as the pitch, roll, and yaw demands change.
+
+## Custom breakout PCB
+
+I designed a Teensy 4.0 breakout board in KiCad to organize the rotor-controller wiring and make the encoder and controller connections easier to test. After the restrained system tests, I simplified the PCB layout.
+
+![Routing render of the simplified breakout board.](images/pcbroutingrender.png){fig-alt="KiCad routing render of the bicopter breakout PCB."}
+
+![Partially assembled breakout board.](images/partiallyassembledpcb.jpg){fig-alt="Photograph of the bicopter breakout PCB during assembly."}
+
+## Restrained system test
+
+{{< video https://www.youtube.com/embed/3zJ-cKS0SPw title="Restrained bicopter system test before the PCB simplification" >}}
+
+The restrained prototype demonstrated radio-commanded thrust vectoring and closed-loop feedback on the full two-rotor system. After this test, I made a new prototype with the routing PCB. The PCB worked, but unfortunately I killed some ESC's when switching to DShot600 for faster ESC control. I still have yet to test new ESC's.

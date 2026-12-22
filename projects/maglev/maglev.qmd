@@ -11,6 +11,8 @@ image-alt: "A cylindrical magnet suspended beneath the levitator coil"
 
 I built a magnetic levitator that suspends a permanent magnet beneath an electromagnet. An FPGA estimates the magnet's position from Hall sensor readings and adjusts the electromagnet's current through PWM. A browser interface lets me change the target height, tune the controller, and watch the magnet respond.
 
+[View the project repository on GitHub](https://github.com/ENGR155/macroprocessors)
+
 <!-- ![The prototype suspending a cylindrical magnet beneath its electromagnet.](images/thumbnail.jpg){width=65% fig-alt="A cylindrical magnet floating below a copper coil and a blue Hall sensor mount."} -->
 
 ## Levitation demo

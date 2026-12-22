@@ -1,0 +1,48 @@
+---
+title: "Multiplayer Vehicle Combat and Building Game"
+# description: "A Unity multiplayer prototype where players assemble modular hover vehicles and drive them in a shared physics simulation."
+date: "2025-09-20"
+published-title: "Date"
+categories: [Game Development, Physics Simulation, Multiplayer]
+image: images/thumbnail.png
+---
+
+## Overview
+
+I led a team of five developers building a multiplayer game in Unity where players design vehicles from interchangeable modules, then spawn and drive those vehicles in combat. I redesigned the builder around a 3D grid and implemented the gameplay systems that connect it to the multiplayer simulation. The hardest part was making the same movement and damage systems work across vehicles with different shapes, mass distributions, and thruster layouts.
+
+## From building to spawning
+
+{{< video https://www.youtube.com/embed/qztQBlvkItQ title="Building and spawning a custom vehicle" >}}
+
+The builder records each module’s type, grid position, and orientation. It checks which cells a module occupies and which faces can attach to an adjacent module. Each module can be placed in one of 24 grid-aligned orientations. When the player spawns, the simulation turns those grid records into a vehicle with a compound collider and initializes its mass properties.
+
+I packed each build record into 32 bits: six bits per position axis, five for orientation, and nine for module type. Saved builds are compressed with GZip and encoded in Base64 for storage.
+
+## Modular physics and damage
+
+Each vehicle is a single rigid body, while its modules retain their own health and behavior. The compound collider maps each shape back to its module, so a hit can damage the specific part it struck. When a module is removed, I traverse the attachment graph from the vehicle core to find which modules are still connected. The simulation removes disconnected branches and updates the remaining vehicle’s collider, mass, center of mass, and inertia.
+
+## Hover and movement controls
+
+{{< video https://www.youtube.com/embed/af--pt9BdNY title="Early hover and vehicle movement demo" >}}
+
+Hover modules use ground-distance sensors and proportional–derivative feedback to regulate height. I used the geometry of the thrusters relative to the vehicle’s center of mass to distribute thrust for movement and leveling. A separate yaw controller steers the vehicle toward the player’s heading. This lets the same control system respond to different module layouts and to changes in the vehicle after it takes damage.
+
+## Third-person turret aiming
+
+{{< video https://www.youtube.com/embed/XpUie-O9tPI title="Third-person turret aiming demo" >}}
+
+I convert the target direction into each turret module’s local coordinate frame, then solve for yaw and pitch within the turret’s limits. This matters because players can mount turrets in different orientations. The aiming system uses the module’s orientation to point each turret toward the same target when it can.
+
+## Multiplayer simulation and firing
+
+{{< video https://www.youtube.com/embed/Nm8f0RXcdTI title="Third-person firing demo" >}}
+
+I used Photon Quantum 3 for deterministic simulation and client prediction, and wrote the C# gameplay systems for spawning, movement, aiming, and damage. The simulation runs at a configured 60 Hz. I interpolated the rendered vehicles between predicted states so their motion appears smooth between simulation ticks.
+
+For firing, I capture the aim direction when the player clicks and pack it into a 32-bit input. I also store recent transforms and use a frame offset plus an interpolation fraction to reconstruct the firing pose between ticks. Hit evaluation can then use reconstructed target poses from the shot’s timing, accounting for the difference between what the player saw and the state at the next simulation tick.
+
+## Result
+
+In multiplayer playtests through Photon servers, players built their own vehicles, spawned them into the same match, and fought with them. The prototype brought the builder, hover controls, module-level damage, and multiplayer simulation together in one playable loop.

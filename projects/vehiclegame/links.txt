@@ -1,0 +1,9 @@
+3rd person turret targetting demo video: https://youtu.be/XpUie-O9tPI
+
+build to spawn demo video: https://youtu.be/qztQBlvkItQ
+
+3rd person shooting demo: https://youtu.be/Nm8f0RXcdTI
+
+initial movement demo: https://youtu.be/af--pt9BdNY
+
+

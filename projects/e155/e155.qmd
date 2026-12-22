@@ -1,0 +1,14 @@
+---
+title: "FPGA/Embedded Software Course"
+# description: "Lab work from Harvey Mudd College’s E155 course on FPGA design and embedded software."
+date: "2026-12-05"
+published-title: "Date"
+categories: [Coursework, FPGA, Embedded Systems]
+image: images/thumbnail.jpg
+---
+
+## Overview
+
+In E155 (Microprocessor-Based Systems) at Harvey Mudd, I designed FPGA logic in SystemVerilog and wrote embedded firmware in C for an STM32. In the labs, I built a keypad interface that registered one press per keystroke using debouncing, verified SPI timing on an oscilloscope, and tested circuits for measuring speed and temperature against reference readings. For the final project, my team built a magnetic levitator that held a magnet in the air and let us adjust its height from a browser.
+
+[View my E155 lab write-ups](https://jebeandiah.github.io/hmc-e155-portfolio/labs.html)

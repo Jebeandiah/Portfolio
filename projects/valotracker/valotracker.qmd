@@ -1,0 +1,66 @@
+---
+title: "Valorant Stat Tracker"
+# description: "A web app that breaks down Valorant attack and defense round win rates by season, map, and agent."
+date: "2026-07-20"
+published-title: "Date"
+categories: [Full-Stack Development, Data Engineering, PostgreSQL]
+image: images/playerstatspage.png
+image-alt: "Valorant player dashboard with attack and defense round win rates grouped by map and agent"
+---
+
+## Overview
+
+I built a Valorant stats tracker to answer a question that an overall win rate tends to hide. On which maps and agents do I win more often on attack or defense? Enter a Riot ID to load a player's match history, choose a season, and expand a map to see the results by agent. The dashboard compares the player's round win rates with benchmarks calculated from matches in the site's database.
+
+[Open the tracker](https://goodvalotracker.vercel.app) · [View my stats](https://goodvalotracker.vercel.app/player/Jebeandiah/JEB) · [View the source on GitHub](https://github.com/Jebeandiah/valotracker)
+
+## Player dashboard
+
+![My stats page showing the map and agent breakdown for one season.](images/playerstatspage.png){fig-alt="Player dashboard with a season selector, expandable map rows, and separate attack and defense round win-rate columns."}
+
+Each map row summarizes the player's results across agents. Expanding it shows how often the player used each agent and how often their team won rounds on each side. For each side, I divide total rounds won by total rounds played, so a match with more rounds contributes proportionally more to the rate.
+
+## How match data gets into the site
+
+I built the site with Next.js and TypeScript, deployed it on Vercel, and used Drizzle to query a Neon PostgreSQL database. When someone enters a Riot ID, the server uses the HenrikDev API to look up the account and fetch match history. It tracks the account by its stable player UUID so the database can identify the same player across display-name changes.
+
+Match history arrives in pages. I store progress in the player record so an interrupted update can resume from a checkpoint. An atomic update claim limits overlapping refreshes for the same player, and stale claims can be recovered. Match and participation keys let the importer skip conflicting inserts when it encounters records it has already stored. The API client also retries rate-limited requests.
+
+## Database design
+
+### Players
+
+The `players` table stores the Riot name and tag, region, and import state. The match IDs and pickup index help track the imported range and resume interrupted work. The update flag and timestamp let the app report progress and identify stalled updates.
+
+![The players table stores account information and import progress.](images/playerstabledia.png){fig-alt="Players schema showing the player UUID as the primary key, along with identity, region, and update-tracking columns."}
+
+### Matches
+
+The `matches` table stores each match's map, season, and round wins for the red and blue teams on attack and defense. The external `match_id` is unique, while `match_index` is the local primary key used to look up the match from a participation row.
+
+![The matches table stores each match once and records its round outcomes by team and side.](images/matchestablesdia.png){fig-alt="Matches schema showing a serial primary key, unique match UUID, map and season IDs, and round-win counts."}
+
+### Player matches
+
+The `player_matches` table stores the player-specific details of a match, including team, agent, kills, deaths, and assists. Its composite key, `(puuid, match_index)`, identifies a player's participation in one match. The dashboard filters these rows by player UUID and joins them to `matches` on `match_index` to get the map, season, and round results. The team field determines which round counts belong to the player's team.
+
+![The player_matches table stores one participation record per player and match.](images/player_matchestablesdia.png){fig-alt="Player matches schema showing player UUID and match index as a composite primary key, plus team, agent, kills, deaths, and assists."}
+
+### Aggregates
+
+The `aggregates` table stores cumulative rounds won and played on each side, keyed by season, agent, and map. I update these totals during ingestion, which lets the dashboard compare a player with the site's match dataset without scanning the full match history for every page load. For a map-level benchmark, I sum the counts across agents before dividing wins by rounds played.
+
+![The aggregates table stores the counts used for attack and defense benchmarks.](images/aggregatestabledia.png){fig-alt="Aggregates schema showing a composite primary key of season, agent, and map, plus rounds won and played on attack and defense."}
+
+## Keeping the dashboard up to date
+
+I cache player statistics and benchmark totals separately in Next.js. While an import runs, a custom React hook polls `/api/player-status` every five seconds. The endpoint returns the number of new matches imported and whether the update is still running. When the count changes, the hook refreshes the dashboard. Polling stops when the endpoint reports that the update has finished.
+
+The first status request can start an update for an idle player. Later requests can trigger recovery when a player has been marked as updating for more than five minutes. The route uses Next.js's `after()` to run the update after sending the status response, so the browser gets a quick response while the server fetches matches.
+
+A separate `/api/cron/bulk-update` route lets a scheduled job trigger a refresh for stale player records in the background. The bulk updater prioritizes interrupted imports so they can resume from their saved checkpoints.
+
+
+## Result
+
+The deployed site lets visitors look up a Riot ID and explore attack and defense performance by season, map, and agent. I use it to see where my results differ by side and how they compare with the matches the tracker has collected.

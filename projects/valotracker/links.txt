@@ -1,0 +1,5 @@
+my stats: https://goodvalotracker.vercel.app/player/Jebeandiah/JEB
+
+user info entry page: https://goodvalotracker.vercel.app
+
+repository: https://github.com/Jebeandiah/valotracker
