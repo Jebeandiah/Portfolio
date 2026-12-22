@@ -2,13 +2,22 @@
   {
     "listing": "/projects.html",
     "items": [
-      "/projects/maglev/maglev.html"
+      "/projects/maglev/maglev.html",
+      "/projects/e155/e155.html",
+      "/projects/clashdrafter/clashdrafter.html",
+      "/projects/valotracker/valotracker.html",
+      "/projects/vehiclegame/vehiclegame.html",
+      "/projects/3dgame/3dgame.html",
+      "/projects/bicopter/bicopter.html"
     ]
   },
   {
     "listing": "/index.html",
     "items": [
-      "/projects/maglev/maglev.html"
+      "/projects/3dgame/3dgame.html",
+      "/projects/maglev/maglev.html",
+      "/projects/bicopter/bicopter.html",
+      "/projects/valotracker/valotracker.html"
     ]
   }
 ]

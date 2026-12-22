@@ -4,7 +4,119 @@
     "href": "projects.html",
     "title": "Projects",
     "section": "",
-    "text": "Magnetic Levitator\n\n\n\n\n\n\n\n\nDec 8, 2026\n\n\n\n\n\nNo matching items"
+    "text": "Magnetic Levitator\n\n\n\n\n\n\n\n\nDec 8, 2026\n\n\n\n\n\n\n\n\n\n\n\n\nFPGA/Embedded Software Course\n\n\n\n\n\n\n\n\nDec 5, 2026\n\n\n\n\n\n\n\n\n\n\n\n\nClash Royale Drafting Neural Net\n\n\n\n\n\n\n\n\nOct 8, 2026\n\n\n\n\n\n\n\n\n\n\n\n\nValorant Stat Tracker\n\n\n\n\n\n\n\n\nJul 20, 2026\n\n\n\n\n\n\n\n\n\n\n\n\nMultiplayer Vehicle Combat and Building Game\n\n\n\n\n\n\n\n\nSep 20, 2025\n\n\n\n\n\n\n\n\n\n\n\n\n3D Python Game\n\n\n\n\n\n\n\n\nMay 5, 2025\n\n\n\n\n\n\n\n\n\n\n\n\nUnderactuated Bicopter\n\n\n\n\n\n\n\n\nJul 5, 2024\n\n\n\n\n\nNo matching items"
+  },
+  {
+    "objectID": "projects/valotracker/valotracker.html",
+    "href": "projects/valotracker/valotracker.html",
+    "title": "Valorant Stat Tracker",
+    "section": "",
+    "text": "I built a Valorant stats tracker to answer a question that an overall win rate tends to hide. On which maps and agents do I win more often on attack or defense? Enter a Riot ID to load a player’s match history, choose a season, and expand a map to see the results by agent. The dashboard compares the player’s round win rates with benchmarks calculated from matches in the site’s database.\nOpen the tracker · View my stats · View the source on GitHub"
+  },
+  {
+    "objectID": "projects/valotracker/valotracker.html#overview",
+    "href": "projects/valotracker/valotracker.html#overview",
+    "title": "Valorant Stat Tracker",
+    "section": "",
+    "text": "I built a Valorant stats tracker to answer a question that an overall win rate tends to hide. On which maps and agents do I win more often on attack or defense? Enter a Riot ID to load a player’s match history, choose a season, and expand a map to see the results by agent. The dashboard compares the player’s round win rates with benchmarks calculated from matches in the site’s database.\nOpen the tracker · View my stats · View the source on GitHub"
+  },
+  {
+    "objectID": "projects/valotracker/valotracker.html#player-dashboard",
+    "href": "projects/valotracker/valotracker.html#player-dashboard",
+    "title": "Valorant Stat Tracker",
+    "section": "Player dashboard",
+    "text": "Player dashboard\n\n\n\nMy stats page showing the map and agent breakdown for one season.\n\n\nEach map row summarizes the player’s results across agents. Expanding it shows how often the player used each agent and how often their team won rounds on each side. For each side, I divide total rounds won by total rounds played, so a match with more rounds contributes proportionally more to the rate."
+  },
+  {
+    "objectID": "projects/valotracker/valotracker.html#how-match-data-gets-into-the-site",
+    "href": "projects/valotracker/valotracker.html#how-match-data-gets-into-the-site",
+    "title": "Valorant Stat Tracker",
+    "section": "How match data gets into the site",
+    "text": "How match data gets into the site\nI built the site with Next.js and TypeScript, deployed it on Vercel, and used Drizzle to query a Neon PostgreSQL database. When someone enters a Riot ID, the server uses the HenrikDev API to look up the account and fetch match history. It tracks the account by its stable player UUID so the database can identify the same player across display-name changes.\nMatch history arrives in pages. I store progress in the player record so an interrupted update can resume from a checkpoint. An atomic update claim limits overlapping refreshes for the same player, and stale claims can be recovered. Match and participation keys let the importer skip conflicting inserts when it encounters records it has already stored. The API client also retries rate-limited requests."
+  },
+  {
+    "objectID": "projects/valotracker/valotracker.html#database-design",
+    "href": "projects/valotracker/valotracker.html#database-design",
+    "title": "Valorant Stat Tracker",
+    "section": "Database design",
+    "text": "Database design\n\nPlayers\nThe players table stores the Riot name and tag, region, and import state. The match IDs and pickup index help track the imported range and resume interrupted work. The update flag and timestamp let the app report progress and identify stalled updates.\n\n\n\nThe players table stores account information and import progress.\n\n\n\n\nMatches\nThe matches table stores each match’s map, season, and round wins for the red and blue teams on attack and defense. The external match_id is unique, while match_index is the local primary key used to look up the match from a participation row.\n\n\n\nThe matches table stores each match once and records its round outcomes by team and side.\n\n\n\n\nPlayer matches\nThe player_matches table stores the player-specific details of a match, including team, agent, kills, deaths, and assists. Its composite key, (puuid, match_index), identifies a player’s participation in one match. The dashboard filters these rows by player UUID and joins them to matches on match_index to get the map, season, and round results. The team field determines which round counts belong to the player’s team.\n\n\n\nThe player_matches table stores one participation record per player and match.\n\n\n\n\nAggregates\nThe aggregates table stores cumulative rounds won and played on each side, keyed by season, agent, and map. I update these totals during ingestion, which lets the dashboard compare a player with the site’s match dataset without scanning the full match history for every page load. For a map-level benchmark, I sum the counts across agents before dividing wins by rounds played.\n\n\n\nThe aggregates table stores the counts used for attack and defense benchmarks."
+  },
+  {
+    "objectID": "projects/valotracker/valotracker.html#keeping-the-dashboard-up-to-date",
+    "href": "projects/valotracker/valotracker.html#keeping-the-dashboard-up-to-date",
+    "title": "Valorant Stat Tracker",
+    "section": "Keeping the dashboard up to date",
+    "text": "Keeping the dashboard up to date\nI cache player statistics and benchmark totals separately in Next.js. While an import runs, a custom React hook polls /api/player-status every five seconds. The endpoint returns the number of new matches imported and whether the update is still running. When the count changes, the hook refreshes the dashboard. Polling stops when the endpoint reports that the update has finished.\nThe first status request can start an update for an idle player. Later requests can trigger recovery when a player has been marked as updating for more than five minutes. The route uses Next.js’s after() to run the update after sending the status response, so the browser gets a quick response while the server fetches matches.\nA separate /api/cron/bulk-update route lets a scheduled job trigger a refresh for stale player records in the background. The bulk updater prioritizes interrupted imports so they can resume from their saved checkpoints."
+  },
+  {
+    "objectID": "projects/valotracker/valotracker.html#result",
+    "href": "projects/valotracker/valotracker.html#result",
+    "title": "Valorant Stat Tracker",
+    "section": "Result",
+    "text": "Result\nThe deployed site lets visitors look up a Riot ID and explore attack and defense performance by season, map, and agent. I use it to see where my results differ by side and how they compare with the matches the tracker has collected."
+  },
+  {
+    "objectID": "projects/e155/e155.html",
+    "href": "projects/e155/e155.html",
+    "title": "FPGA/Embedded Software Course",
+    "section": "",
+    "text": "In E155 (Microprocessor-Based Systems) at Harvey Mudd, I designed FPGA logic in SystemVerilog and wrote embedded firmware in C for an STM32. In the labs, I built a keypad interface that registered one press per keystroke using debouncing, verified SPI timing on an oscilloscope, and tested circuits for measuring speed and temperature against reference readings. For the final project, my team built a magnetic levitator that held a magnet in the air and let us adjust its height from a browser.\nView my E155 lab write-ups"
+  },
+  {
+    "objectID": "projects/e155/e155.html#overview",
+    "href": "projects/e155/e155.html#overview",
+    "title": "FPGA/Embedded Software Course",
+    "section": "",
+    "text": "In E155 (Microprocessor-Based Systems) at Harvey Mudd, I designed FPGA logic in SystemVerilog and wrote embedded firmware in C for an STM32. In the labs, I built a keypad interface that registered one press per keystroke using debouncing, verified SPI timing on an oscilloscope, and tested circuits for measuring speed and temperature against reference readings. For the final project, my team built a magnetic levitator that held a magnet in the air and let us adjust its height from a browser.\nView my E155 lab write-ups"
+  },
+  {
+    "objectID": "projects/bicopter/bicopter.html",
+    "href": "projects/bicopter/bicopter.html",
+    "title": "Underactuated Bicopter",
+    "section": "",
+    "text": "I built a bicopter prototype to explore whether two motors could control both the magnitude and direction of thrust. Each rotor has a hinged propeller assembly. By varying motor torque in sync with the rotor’s angular position, I could tilt the rotor’s thrust direction without a separate tilt actuator. I designed and 3D printed the rotors and structural components, wrote the control firmware in C++, and designed a custom PCB in KiCad.\nView the project repository on GitHub"
+  },
+  {
+    "objectID": "projects/bicopter/bicopter.html#overview",
+    "href": "projects/bicopter/bicopter.html#overview",
+    "title": "Underactuated Bicopter",
+    "section": "",
+    "text": "I built a bicopter prototype to explore whether two motors could control both the magnitude and direction of thrust. Each rotor has a hinged propeller assembly. By varying motor torque in sync with the rotor’s angular position, I could tilt the rotor’s thrust direction without a separate tilt actuator. I designed and 3D printed the rotors and structural components, wrote the control firmware in C++, and designed a custom PCB in KiCad.\nView the project repository on GitHub"
+  },
+  {
+    "objectID": "projects/bicopter/bicopter.html#rotor-assembly-cad",
+    "href": "projects/bicopter/bicopter.html#rotor-assembly-cad",
+    "title": "Underactuated Bicopter",
+    "section": "Rotor assembly CAD",
+    "text": "Rotor assembly CAD\nI designed the rotor assembly around a hinged propeller mount. The CAD render shows the central pivot and the mounting tabs on either side. The hinge allows the propeller assembly to tilt relative to the motor’s rotation axis. By varying motor torque at a particular point in each revolution, the controller can use that freedom of motion to steer the thrust.\n\n\n\nCAD render of the hinged rotor assembly."
+  },
+  {
+    "objectID": "projects/bicopter/bicopter.html#single-rotor-thrust-vectoring",
+    "href": "projects/bicopter/bicopter.html#single-rotor-thrust-vectoring",
+    "title": "Underactuated Bicopter",
+    "section": "Single-rotor thrust vectoring",
+    "text": "Single-rotor thrust vectoring\n\nThe controller uses a magnetic rotary encoder to track the rotor through each revolution. It times the torque modulation to the rotor angle so the hinged assembly tilts in the commanded direction. This makes feedback timing important: the controller needs a current angle estimate to apply the correction at the intended point in the rotation."
+  },
+  {
+    "objectID": "projects/bicopter/bicopter.html#flight-controller-and-rotor-controller",
+    "href": "projects/bicopter/bicopter.html#flight-controller-and-rotor-controller",
+    "title": "Underactuated Bicopter",
+    "section": "Flight controller and rotor controller",
+    "text": "Flight controller and rotor controller\nI used two Teensy microcontrollers so the rotor feedback loop could run faster than the main flight-control loop. The primary Teensy runs a modified version of dRehmFlight with Madgwick attitude estimation and CRSF support for radio input. It sends throttle, roll, pitch, and yaw outputs over a framed serial link to the second Teensy. The second controller reads the rotor encoders and translates those outputs into motor commands for the two rotors.\nMy initial rotor feedback loop ran at about 500 Hz and was largely limited by communication with the AS5600 encoders over I²C. I switched to MT6835 encoders over SPI and moved rotor processing onto a dedicated Teensy. The rotor loop then ran above 5 kHz while the main flight-control loop continued at about 2 kHz.\n\nHow the motor mixing works\nBoth motors use the same throttle baseline \\(T\\) (thro_des). The mixer combines the roll output \\(R\\) and yaw output \\(Y\\) with opposite yaw signs on the two rotors. It uses the pitch output \\(P\\) as the other component when calculating each rotor’s modulation phase.\n\\[\n\\phi_0 = \\operatorname{atan2}(P, R-Y),\n\\qquad\n\\phi_1 = \\operatorname{atan2}(P, R+Y).\n\\]\nLet \\(n_0\\) and \\(n_1\\) be the encoder counts, \\(k=0.00153398078\\) radians per count, and \\(A_0\\) and \\(A_1\\) be the modulation amplitudes (PID_total0 and PID_total1). The feed-forward terms are\n\\[\n\\begin{aligned}\nu_0 &= T - A_0\\sin(kn_0 + 4.95 + \\phi_0),\\\\\nu_1 &= T - A_1\\sin(kn_1 + 4.40 + \\phi_1).\n\\end{aligned}\n\\]\nThe encoder term makes the correction repeat once per revolution. The fixed phase offsets are specific to each rotor, while the \\(\\operatorname{atan2}\\) terms shift the correction as the pitch, roll, and yaw demands change."
+  },
+  {
+    "objectID": "projects/bicopter/bicopter.html#custom-breakout-pcb",
+    "href": "projects/bicopter/bicopter.html#custom-breakout-pcb",
+    "title": "Underactuated Bicopter",
+    "section": "Custom breakout PCB",
+    "text": "Custom breakout PCB\nI designed a Teensy 4.0 breakout board in KiCad to organize the rotor-controller wiring and make the encoder and controller connections easier to test. After the restrained system tests, I simplified the PCB layout.\n\n\n\nRouting render of the simplified breakout board.\n\n\n\n\n\nPartially assembled breakout board."
+  },
+  {
+    "objectID": "projects/bicopter/bicopter.html#restrained-system-test",
+    "href": "projects/bicopter/bicopter.html#restrained-system-test",
+    "title": "Underactuated Bicopter",
+    "section": "Restrained system test",
+    "text": "Restrained system test\n\nThe restrained prototype demonstrated radio-commanded thrust vectoring and closed-loop feedback on the full two-rotor system. After this test, I made a new prototype with the routing PCB. The PCB worked, but unfortunately I killed some ESC’s when switching to DShot600 for faster ESC control. I still have yet to test new ESC’s."
   },
   {
     "objectID": "index.html",
@@ -18,7 +130,7 @@
     "href": "index.html#featured-projects",
     "title": "Ben Lertwachara",
     "section": "Featured Projects",
-    "text": "Featured Projects\n\n\n\n\n\n\n\n\n\n\nMagnetic Levitator\n\n\n\n\n\n\n\n\nNo matching items"
+    "text": "Featured Projects\n\n\n\n\n\n\n\n\n\n\n3D Python Game\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nMagnetic Levitator\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nUnderactuated Bicopter\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nValorant Stat Tracker\n\n\n\n\n\n\n\n\nNo matching items"
   },
   {
     "objectID": "index.html#experience",
@@ -28,18 +140,123 @@
     "text": "Experience\nDuring my embedded software internship at Neon Aero, I developed and tested fault-management firmware in C for TI C2000 actuator controllers and built a Python tool that generated C source and headers from Excel fault definitions. I also wrote an SPI rotary encoder driver and used least-squares ellipse fitting to calibrate Hall-effect sensors for field-oriented motor control. In hardware tests against a reference encoder, the calibration reduced maximum angle error by about 75%. I worked with electrical and mechanical teammates on data capture for the actuator test bench."
   },
   {
+    "objectID": "index.html#relevant-coursework",
+    "href": "index.html#relevant-coursework",
+    "title": "Ben Lertwachara",
+    "section": "Relevant Coursework",
+    "text": "Relevant Coursework\n\nComputer Science · Computer Systems, Data Structures, Algorithms\nMath · Linear Algebra, Probability & Statistics\nPhysics · Quantum Information, Electromagnetics & Optics\nEngineering · Digital Electronics and Computer Architecture, FPGA & Microprocessor Based Systems, Engineering Systems"
+  },
+  {
+    "objectID": "projects/3dgame/3dgame.html",
+    "href": "projects/3dgame/3dgame.html",
+    "title": "3D Python Game",
+    "section": "",
+    "text": "For an open-ended linear algebra project, I worked on a team of four to build a 3D game where the player walks around small planets and jumps between them. I implemented most of the rendering, physics, and gameplay systems in Python using NumPy and Pygame. My teammates contributed to the level design.\nView the source on GitHub"
+  },
+  {
+    "objectID": "projects/3dgame/3dgame.html#overview",
+    "href": "projects/3dgame/3dgame.html#overview",
+    "title": "3D Python Game",
+    "section": "",
+    "text": "For an open-ended linear algebra project, I worked on a team of four to build a 3D game where the player walks around small planets and jumps between them. I implemented most of the rendering, physics, and gameplay systems in Python using NumPy and Pygame. My teammates contributed to the level design.\nView the source on GitHub"
+  },
+  {
+    "objectID": "projects/3dgame/3dgame.html#gameplay-demo",
+    "href": "projects/3dgame/3dgame.html#gameplay-demo",
+    "title": "3D Python Game",
+    "section": "Gameplay demo",
+    "text": "Gameplay demo"
+  },
+  {
+    "objectID": "projects/3dgame/3dgame.html#rendering-3d-with-pygame",
+    "href": "projects/3dgame/3dgame.html#rendering-3d-with-pygame",
+    "title": "3D Python Game",
+    "section": "Rendering 3D with Pygame",
+    "text": "Rendering 3D with Pygame\nI used Pygame to draw the game and implemented the 3D camera and perspective projection in Python. The renderer transforms points from world coordinates into the camera’s coordinate system using the camera’s position and orientation. Perspective projection then maps those points onto the screen, so objects appear smaller as they move farther from the camera."
+  },
+  {
+    "objectID": "projects/3dgame/3dgame.html#walking-around-a-planet",
+    "href": "projects/3dgame/3dgame.html#walking-around-a-planet",
+    "title": "3D Python Game",
+    "section": "Walking around a planet",
+    "text": "Walking around a planet\nOn a spherical planet, the player’s local up direction points away from the center and changes as they move. At each position I compute a new up vector and project the player’s movement onto the tangent plane, keeping it parallel to the local surface. For a movement vector \\(\\mathbf{v}\\) and a unit up vector \\(\\hat{\\mathbf{n}}\\), that projection is\n\\[\n\\mathbf{v}_{\\mathrm{tangent}}\n= \\mathbf{v} - (\\mathbf{v} \\cdot \\hat{\\mathbf{n}})\\hat{\\mathbf{n}}.\n\\]\nThe dot product gives the component along the radial direction. Subtracting it leaves the part that runs along the surface. I used the radial and tangent directions together with a cross product to construct a local orientation basis. This let me update which way was up without steering the player off their intended heading as they walked around the planet."
+  },
+  {
+    "objectID": "projects/3dgame/3dgame.html#jumping-between-planets",
+    "href": "projects/3dgame/3dgame.html#jumping-between-planets",
+    "title": "3D Python Game",
+    "section": "Jumping between planets",
+    "text": "Jumping between planets\nIn the air, I updated the player’s orientation as the direction to the planet changed. On landing, I projected the previous camera-forward direction onto the new surface’s tangent plane. That gave the player a forward direction consistent with their view just before contact, while aligning their up direction to the planet they landed on."
+  },
+  {
+    "objectID": "projects/3dgame/3dgame.html#result",
+    "href": "projects/3dgame/3dgame.html#result",
+    "title": "3D Python Game",
+    "section": "Result",
+    "text": "Result\nThe finished game lets players walk around spherical planets and jump between them. Building the camera and movement math together gave me a way to see how coordinate changes, projections, and rotation matrices affect what the player sees and how the controls feel."
+  },
+  {
+    "objectID": "projects/clashdrafter/clashdrafter.html",
+    "href": "projects/clashdrafter/clashdrafter.html",
+    "title": "Clash Royale Drafting Neural Net",
+    "section": "",
+    "text": "I led a three-person team building a neural network to recommend card picks in Clash Royale’s Mega Draft mode. In Mega Draft, two players build their decks from a shared pool. Every pick changes both the decks and the cards available on later turns. I wanted the picker to evaluate a card in the context of the two decks and the remaining pool.\nView the project repository on GitHub"
+  },
+  {
+    "objectID": "projects/clashdrafter/clashdrafter.html#overview",
+    "href": "projects/clashdrafter/clashdrafter.html#overview",
+    "title": "Clash Royale Drafting Neural Net",
+    "section": "",
+    "text": "I led a three-person team building a neural network to recommend card picks in Clash Royale’s Mega Draft mode. In Mega Draft, two players build their decks from a shared pool. Every pick changes both the decks and the cards available on later turns. I wanted the picker to evaluate a card in the context of the two decks and the remaining pool.\nView the project repository on GitHub"
+  },
+  {
+    "objectID": "projects/clashdrafter/clashdrafter.html#command-line-demo",
+    "href": "projects/clashdrafter/clashdrafter.html#command-line-demo",
+    "title": "Clash Royale Drafting Neural Net",
+    "section": "Command-line demo",
+    "text": "Command-line demo"
+  },
+  {
+    "objectID": "projects/clashdrafter/clashdrafter.html#collecting-and-preparing-battle-data",
+    "href": "projects/clashdrafter/clashdrafter.html#collecting-and-preparing-battle-data",
+    "title": "Clash Royale Drafting Neural Net",
+    "section": "Collecting and preparing battle data",
+    "text": "Collecting and preparing battle data\nI built an asynchronous Python crawler using asyncio and aiohttp. Starting from a ranked clan, its workers fetched member battle logs through the Clash Royale API, filtered for draft battles, and discovered new clans through opponents. SQLite tracked the crawler’s progress and stored the battle records. A key based on the battle timestamp and sorted player tags prevented the same battle from being stored twice when it appeared in multiple logs.\nI represented decks as binary vectors, with one entry per card, and packed those vectors into SQLite blobs for storage. The completed-deck model learned from a signed target derived from tower health. Swapping the two decks and negating the target gave the model another example of the same matchup from the opposite perspective."
+  },
+  {
+    "objectID": "projects/clashdrafter/clashdrafter.html#neural-network-design",
+    "href": "projects/clashdrafter/clashdrafter.html#neural-network-design",
+    "title": "Clash Royale Drafting Neural Net",
+    "section": "Neural network design",
+    "text": "Neural network design\n\nScoring completed decks\nI trained a PyTorch model with a shared deck encoder. The same network converts each deck’s card vector into a 64-dimensional embedding. A multilayer perceptron takes the two embeddings and predicts a signed matchup score. I trained this version with mean squared error against the tower-health target.\n\n\nScoring a draft in progress\nFor live picks, I built a model that takes the current picker’s deck, the opponent’s deck, the remaining pool, and the draft stage. One version encoded the three card sets as 116-entry binary vectors and the stage as a nine-entry one-hot vector, for 357 inputs. The stage gives the model information about how far along the draft is, while the pool tells it what options remain. In later iterations, I added features describing elixir costs and the distribution of card types in a deck."
+  },
+  {
+    "objectID": "projects/clashdrafter/clashdrafter.html#how-the-picker-chooses-a-card",
+    "href": "projects/clashdrafter/clashdrafter.html#how-the-picker-chooses-a-card",
+    "title": "Clash Royale Drafting Neural Net",
+    "section": "How the picker chooses a card",
+    "text": "How the picker chooses a card\nOn each turn, the command-line picker creates a hypothetical draft state for every legal pick by moving the candidate card from the pool into the current player’s deck. It scores those states in one batched inference call and recommends the card with the highest score. I also experimented with a shallow search that considers the opponent’s next response. The interface supports both human-versus-model and model-versus-model drafts."
+  },
+  {
+    "objectID": "projects/clashdrafter/clashdrafter.html#result",
+    "href": "projects/clashdrafter/clashdrafter.html#result",
+    "title": "Clash Royale Drafting Neural Net",
+    "section": "Result",
+    "text": "Result\nIn a blind comparison after the feature updates, we rated the model’s picks about as highly as our own. The comparison measured how sound the picks looked to us. Measuring their effect on win rate would require playing out the resulting decks."
+  },
+  {
     "objectID": "projects/maglev/maglev.html",
     "href": "projects/maglev/maglev.html",
     "title": "Magnetic Levitator",
     "section": "",
-    "text": "I built a magnetic levitator that suspends a permanent magnet beneath an electromagnet. An FPGA estimates the magnet’s position from Hall sensor readings and adjusts the electromagnet’s current through PWM. A browser interface lets me change the target height, tune the controller, and watch the magnet respond."
+    "text": "I built a magnetic levitator that suspends a permanent magnet beneath an electromagnet. An FPGA estimates the magnet’s position from Hall sensor readings and adjusts the electromagnet’s current through PWM. A browser interface lets me change the target height, tune the controller, and watch the magnet respond.\nView the project repository on GitHub"
   },
   {
     "objectID": "projects/maglev/maglev.html#overview",
     "href": "projects/maglev/maglev.html#overview",
     "title": "Magnetic Levitator",
     "section": "",
-    "text": "I built a magnetic levitator that suspends a permanent magnet beneath an electromagnet. An FPGA estimates the magnet’s position from Hall sensor readings and adjusts the electromagnet’s current through PWM. A browser interface lets me change the target height, tune the controller, and watch the magnet respond."
+    "text": "I built a magnetic levitator that suspends a permanent magnet beneath an electromagnet. An FPGA estimates the magnet’s position from Hall sensor readings and adjusts the electromagnet’s current through PWM. A browser interface lets me change the target height, tune the controller, and watch the magnet respond.\nView the project repository on GitHub"
   },
   {
     "objectID": "projects/maglev/maglev.html#levitation-demo",
@@ -89,5 +306,61 @@
     "title": "Magnetic Levitator",
     "section": "Result",
     "text": "Result\nThe system holds the magnet in the air with small oscillations, and I can change its levitation height from the browser. Live tuning lets me adjust the PID gains and see how the magnet responds to a new target in the position plot."
+  },
+  {
+    "objectID": "projects/vehiclegame/vehiclegame.html",
+    "href": "projects/vehiclegame/vehiclegame.html",
+    "title": "Multiplayer Vehicle Combat and Building Game",
+    "section": "",
+    "text": "I led a team of five developers building a multiplayer game in Unity where players design vehicles from interchangeable modules, then spawn and drive those vehicles in combat. I redesigned the builder around a 3D grid and implemented the gameplay systems that connect it to the multiplayer simulation. The hardest part was making the same movement and damage systems work across vehicles with different shapes, mass distributions, and thruster layouts."
+  },
+  {
+    "objectID": "projects/vehiclegame/vehiclegame.html#overview",
+    "href": "projects/vehiclegame/vehiclegame.html#overview",
+    "title": "Multiplayer Vehicle Combat and Building Game",
+    "section": "",
+    "text": "I led a team of five developers building a multiplayer game in Unity where players design vehicles from interchangeable modules, then spawn and drive those vehicles in combat. I redesigned the builder around a 3D grid and implemented the gameplay systems that connect it to the multiplayer simulation. The hardest part was making the same movement and damage systems work across vehicles with different shapes, mass distributions, and thruster layouts."
+  },
+  {
+    "objectID": "projects/vehiclegame/vehiclegame.html#from-building-to-spawning",
+    "href": "projects/vehiclegame/vehiclegame.html#from-building-to-spawning",
+    "title": "Multiplayer Vehicle Combat and Building Game",
+    "section": "From building to spawning",
+    "text": "From building to spawning\n\nThe builder records each module’s type, grid position, and orientation. It checks which cells a module occupies and which faces can attach to an adjacent module. Each module can be placed in one of 24 grid-aligned orientations. When the player spawns, the simulation turns those grid records into a vehicle with a compound collider and initializes its mass properties.\nI packed each build record into 32 bits: six bits per position axis, five for orientation, and nine for module type. Saved builds are compressed with GZip and encoded in Base64 for storage."
+  },
+  {
+    "objectID": "projects/vehiclegame/vehiclegame.html#modular-physics-and-damage",
+    "href": "projects/vehiclegame/vehiclegame.html#modular-physics-and-damage",
+    "title": "Multiplayer Vehicle Combat and Building Game",
+    "section": "Modular physics and damage",
+    "text": "Modular physics and damage\nEach vehicle is a single rigid body, while its modules retain their own health and behavior. The compound collider maps each shape back to its module, so a hit can damage the specific part it struck. When a module is removed, I traverse the attachment graph from the vehicle core to find which modules are still connected. The simulation removes disconnected branches and updates the remaining vehicle’s collider, mass, center of mass, and inertia."
+  },
+  {
+    "objectID": "projects/vehiclegame/vehiclegame.html#hover-and-movement-controls",
+    "href": "projects/vehiclegame/vehiclegame.html#hover-and-movement-controls",
+    "title": "Multiplayer Vehicle Combat and Building Game",
+    "section": "Hover and movement controls",
+    "text": "Hover and movement controls\n\nHover modules use ground-distance sensors and proportional–derivative feedback to regulate height. I used the geometry of the thrusters relative to the vehicle’s center of mass to distribute thrust for movement and leveling. A separate yaw controller steers the vehicle toward the player’s heading. This lets the same control system respond to different module layouts and to changes in the vehicle after it takes damage."
+  },
+  {
+    "objectID": "projects/vehiclegame/vehiclegame.html#third-person-turret-aiming",
+    "href": "projects/vehiclegame/vehiclegame.html#third-person-turret-aiming",
+    "title": "Multiplayer Vehicle Combat and Building Game",
+    "section": "Third-person turret aiming",
+    "text": "Third-person turret aiming\n\nI convert the target direction into each turret module’s local coordinate frame, then solve for yaw and pitch within the turret’s limits. This matters because players can mount turrets in different orientations. The aiming system uses the module’s orientation to point each turret toward the same target when it can."
+  },
+  {
+    "objectID": "projects/vehiclegame/vehiclegame.html#multiplayer-simulation-and-firing",
+    "href": "projects/vehiclegame/vehiclegame.html#multiplayer-simulation-and-firing",
+    "title": "Multiplayer Vehicle Combat and Building Game",
+    "section": "Multiplayer simulation and firing",
+    "text": "Multiplayer simulation and firing\n\nI used Photon Quantum 3 for deterministic simulation and client prediction, and wrote the C# gameplay systems for spawning, movement, aiming, and damage. The simulation runs at a configured 60 Hz. I interpolated the rendered vehicles between predicted states so their motion appears smooth between simulation ticks.\nFor firing, I capture the aim direction when the player clicks and pack it into a 32-bit input. I also store recent transforms and use a frame offset plus an interpolation fraction to reconstruct the firing pose between ticks. Hit evaluation can then use reconstructed target poses from the shot’s timing, accounting for the difference between what the player saw and the state at the next simulation tick."
+  },
+  {
+    "objectID": "projects/vehiclegame/vehiclegame.html#result",
+    "href": "projects/vehiclegame/vehiclegame.html#result",
+    "title": "Multiplayer Vehicle Combat and Building Game",
+    "section": "Result",
+    "text": "Result\nIn multiplayer playtests through Photon servers, players built their own vehicles, spawned them into the same match, and fought with them. The prototype brought the builder, hover controls, module-level damage, and multiplayer simulation together in one playable loop."
   }
 ]
