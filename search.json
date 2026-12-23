@@ -4,7 +4,7 @@
     "href": "projects.html",
     "title": "Projects",
     "section": "",
-    "text": "Magnetic Levitator\n\n\n\n\n\n\n\n\nDec 8, 2026\n\n\n\n\n\n\n\n\n\n\n\n\nFPGA/Embedded Software Course\n\n\n\n\n\n\n\n\nDec 5, 2026\n\n\n\n\n\n\n\n\n\n\n\n\nClash Royale Drafting Neural Net\n\n\n\n\n\n\n\n\nOct 8, 2026\n\n\n\n\n\n\n\n\n\n\n\n\nValorant Stat Tracker\n\n\n\n\n\n\n\n\nJul 20, 2026\n\n\n\n\n\n\n\n\n\n\n\n\nMultiplayer Vehicle Combat and Building Game\n\n\n\n\n\n\n\n\nSep 20, 2025\n\n\n\n\n\n\n\n\n\n\n\n\n3D Python Game\n\n\n\n\n\n\n\n\nMay 5, 2025\n\n\n\n\n\n\n\n\n\n\n\n\nUnderactuated Bicopter\n\n\n\n\n\n\n\n\nJul 5, 2024\n\n\n\n\n\nNo matching items"
+    "text": "Magnetic Levitator\n\n\n\nFPGA\n\nControls\n\nEmbedded Systems\n\n\n\n\n\n\n\n\n\nDec 8, 2026\n\n\n\n\n\n\n\n\n\n\n\n\nFPGA/Embedded Software Course\n\n\n\nCoursework\n\nFPGA\n\nEmbedded Systems\n\n\n\n\n\n\n\n\n\nDec 5, 2026\n\n\n\n\n\n\n\n\n\n\n\n\nClash Royale Drafting Neural Net\n\n\n\nMachine Learning\n\nPython\n\nPyTorch\n\n\n\n\n\n\n\n\n\nOct 8, 2026\n\n\n\n\n\n\n\n\n\n\n\n\nValorant Stat Tracker\n\n\n\nFull-Stack Development\n\nData Engineering\n\nPostgreSQL\n\n\n\n\n\n\n\n\n\nJul 20, 2026\n\n\n\n\n\n\n\n\n\n\n\n\nMultiplayer Vehicle Combat and Building Game\n\n\n\nGame Development\n\nPhysics Simulation\n\nControls\n\n\n\n\n\n\n\n\n\nSep 20, 2025\n\n\n\n\n\n\n\n\n\n\n\n\n3D Python Game\n\n\n\nGame Development\n\nComputer Graphics\n\nLinear Algebra\n\n\n\n\n\n\n\n\n\nMay 5, 2025\n\n\n\n\n\n\n\n\n\n\n\n\nUnderactuated Bicopter\n\n\n\nRobotics\n\nControls\n\nEmbedded Systems\n\n\n\n\n\n\n\n\n\nJul 5, 2024\n\n\n\n\n\n\n\n\n\n\n\n\nBalancing Robot Without a Gyroscope\n\n\n\nRobotics\n\nControls\n\nEmbedded Systems\n\n\n\nAn Arduino balancing robot that estimates tilt from an ultrasonic sensor and uses cascading feedback control.\n\n\n\n\n\nMar 15, 2023\n\n\n\n\n\n\n\n\n\n\n\n\nComputer Vision Triggered Nerf Blaster\n\n\n\nComputer Vision\n\nPython\n\nEmbedded Systems\n\n\n\nA Raspberry Pi project that uses object detection and motion prediction to time a foam-dart blaster.\n\n\n\n\n\nApr 10, 2022\n\n\n\n\n\nNo matching items"
   },
   {
     "objectID": "projects/valotracker/valotracker.html",
@@ -70,53 +70,67 @@
     "text": "In E155 (Microprocessor-Based Systems) at Harvey Mudd, I designed FPGA logic in SystemVerilog and wrote embedded firmware in C for an STM32. In the labs, I built a keypad interface that registered one press per keystroke using debouncing, verified SPI timing on an oscilloscope, and tested circuits for measuring speed and temperature against reference readings. For the final project, my team built a magnetic levitator that held a magnet in the air and let us adjust its height from a browser.\nView my E155 lab write-ups"
   },
   {
-    "objectID": "projects/bicopter/bicopter.html",
-    "href": "projects/bicopter/bicopter.html",
-    "title": "Underactuated Bicopter",
+    "objectID": "projects/clashdrafter/clashdrafter.html",
+    "href": "projects/clashdrafter/clashdrafter.html",
+    "title": "Clash Royale Drafting Neural Net",
     "section": "",
-    "text": "I built a bicopter prototype to explore whether two motors could control both the magnitude and direction of thrust. Each rotor has a hinged propeller assembly. By varying motor torque in sync with the rotor’s angular position, I could tilt the rotor’s thrust direction without a separate tilt actuator. I designed and 3D printed the rotors and structural components, wrote the control firmware in C++, and designed a custom PCB in KiCad.\nView the project repository on GitHub"
+    "text": "I led a three-person team building a neural network to recommend card picks in Clash Royale’s Mega Draft mode. In Mega Draft, two players build their decks from a shared pool. Every pick changes both the decks and the cards available on later turns. I wanted the picker to evaluate a card in the context of the two decks and the remaining pool.\nView the project repository on GitHub"
   },
   {
-    "objectID": "projects/bicopter/bicopter.html#overview",
-    "href": "projects/bicopter/bicopter.html#overview",
-    "title": "Underactuated Bicopter",
+    "objectID": "projects/clashdrafter/clashdrafter.html#overview",
+    "href": "projects/clashdrafter/clashdrafter.html#overview",
+    "title": "Clash Royale Drafting Neural Net",
     "section": "",
-    "text": "I built a bicopter prototype to explore whether two motors could control both the magnitude and direction of thrust. Each rotor has a hinged propeller assembly. By varying motor torque in sync with the rotor’s angular position, I could tilt the rotor’s thrust direction without a separate tilt actuator. I designed and 3D printed the rotors and structural components, wrote the control firmware in C++, and designed a custom PCB in KiCad.\nView the project repository on GitHub"
+    "text": "I led a three-person team building a neural network to recommend card picks in Clash Royale’s Mega Draft mode. In Mega Draft, two players build their decks from a shared pool. Every pick changes both the decks and the cards available on later turns. I wanted the picker to evaluate a card in the context of the two decks and the remaining pool.\nView the project repository on GitHub"
   },
   {
-    "objectID": "projects/bicopter/bicopter.html#rotor-assembly-cad",
-    "href": "projects/bicopter/bicopter.html#rotor-assembly-cad",
-    "title": "Underactuated Bicopter",
-    "section": "Rotor assembly CAD",
-    "text": "Rotor assembly CAD\nI designed the rotor assembly around a hinged propeller mount. The CAD render shows the central pivot and the mounting tabs on either side. The hinge allows the propeller assembly to tilt relative to the motor’s rotation axis. By varying motor torque at a particular point in each revolution, the controller can use that freedom of motion to steer the thrust.\n\n\n\nCAD render of the hinged rotor assembly."
+    "objectID": "projects/clashdrafter/clashdrafter.html#command-line-demo",
+    "href": "projects/clashdrafter/clashdrafter.html#command-line-demo",
+    "title": "Clash Royale Drafting Neural Net",
+    "section": "Command-line demo",
+    "text": "Command-line demo"
   },
   {
-    "objectID": "projects/bicopter/bicopter.html#single-rotor-thrust-vectoring",
-    "href": "projects/bicopter/bicopter.html#single-rotor-thrust-vectoring",
-    "title": "Underactuated Bicopter",
-    "section": "Single-rotor thrust vectoring",
-    "text": "Single-rotor thrust vectoring\n\nThe controller uses a magnetic rotary encoder to track the rotor through each revolution. It times the torque modulation to the rotor angle so the hinged assembly tilts in the commanded direction. This makes feedback timing important: the controller needs a current angle estimate to apply the correction at the intended point in the rotation."
+    "objectID": "projects/clashdrafter/clashdrafter.html#collecting-and-preparing-battle-data",
+    "href": "projects/clashdrafter/clashdrafter.html#collecting-and-preparing-battle-data",
+    "title": "Clash Royale Drafting Neural Net",
+    "section": "Collecting and preparing battle data",
+    "text": "Collecting and preparing battle data\nI built an asynchronous Python crawler using asyncio and aiohttp. Starting from a ranked clan, its workers fetched member battle logs through the Clash Royale API, filtered for draft battles, and discovered new clans through opponents. SQLite tracked the crawler’s progress and stored the battle records. A key based on the battle timestamp and sorted player tags prevented the same battle from being stored twice when it appeared in multiple logs.\nI represented decks as binary vectors, with one entry per card, and packed those vectors into SQLite blobs for storage. The completed-deck model learned from a signed target derived from tower health. Swapping the two decks and negating the target gave the model another example of the same matchup from the opposite perspective."
   },
   {
-    "objectID": "projects/bicopter/bicopter.html#flight-controller-and-rotor-controller",
-    "href": "projects/bicopter/bicopter.html#flight-controller-and-rotor-controller",
-    "title": "Underactuated Bicopter",
-    "section": "Flight controller and rotor controller",
-    "text": "Flight controller and rotor controller\nI used two Teensy microcontrollers so the rotor feedback loop could run faster than the main flight-control loop. The primary Teensy runs a modified version of dRehmFlight with Madgwick attitude estimation and CRSF support for radio input. It sends throttle, roll, pitch, and yaw outputs over a framed serial link to the second Teensy. The second controller reads the rotor encoders and translates those outputs into motor commands for the two rotors.\nMy initial rotor feedback loop ran at about 500 Hz and was largely limited by communication with the AS5600 encoders over I²C. I switched to MT6835 encoders over SPI and moved rotor processing onto a dedicated Teensy. The rotor loop then ran above 5 kHz while the main flight-control loop continued at about 2 kHz.\n\nHow the motor mixing works\nBoth motors use the same throttle baseline \\(T\\) (thro_des). The mixer combines the roll output \\(R\\) and yaw output \\(Y\\) with opposite yaw signs on the two rotors. It uses the pitch output \\(P\\) as the other component when calculating each rotor’s modulation phase.\n\\[\n\\phi_0 = \\operatorname{atan2}(P, R-Y),\n\\qquad\n\\phi_1 = \\operatorname{atan2}(P, R+Y).\n\\]\nLet \\(n_0\\) and \\(n_1\\) be the encoder counts, \\(k=0.00153398078\\) radians per count, and \\(A_0\\) and \\(A_1\\) be the modulation amplitudes (PID_total0 and PID_total1). The feed-forward terms are\n\\[\n\\begin{aligned}\nu_0 &= T - A_0\\sin(kn_0 + 4.95 + \\phi_0),\\\\\nu_1 &= T - A_1\\sin(kn_1 + 4.40 + \\phi_1).\n\\end{aligned}\n\\]\nThe encoder term makes the correction repeat once per revolution. The fixed phase offsets are specific to each rotor, while the \\(\\operatorname{atan2}\\) terms shift the correction as the pitch, roll, and yaw demands change."
+    "objectID": "projects/clashdrafter/clashdrafter.html#neural-network-design",
+    "href": "projects/clashdrafter/clashdrafter.html#neural-network-design",
+    "title": "Clash Royale Drafting Neural Net",
+    "section": "Neural network design",
+    "text": "Neural network design\n\nScoring completed decks\nI trained a PyTorch model with a shared deck encoder. The same network converts each deck’s card vector into a 64-dimensional embedding. A multilayer perceptron takes the two embeddings and predicts a signed matchup score. I trained this version with mean squared error against the tower-health target.\n\n\nScoring a draft in progress\nFor live picks, I built a model that takes the current picker’s deck, the opponent’s deck, the remaining pool, and the draft stage. One version encoded the three card sets as 116-entry binary vectors and the stage as a nine-entry one-hot vector, for 357 inputs. The stage gives the model information about how far along the draft is, while the pool tells it what options remain. In later iterations, I added features describing elixir costs and the distribution of card types in a deck."
   },
   {
-    "objectID": "projects/bicopter/bicopter.html#custom-breakout-pcb",
-    "href": "projects/bicopter/bicopter.html#custom-breakout-pcb",
-    "title": "Underactuated Bicopter",
-    "section": "Custom breakout PCB",
-    "text": "Custom breakout PCB\nI designed a Teensy 4.0 breakout board in KiCad to organize the rotor-controller wiring and make the encoder and controller connections easier to test. After the restrained system tests, I simplified the PCB layout.\n\n\n\nRouting render of the simplified breakout board.\n\n\n\n\n\nPartially assembled breakout board."
+    "objectID": "projects/clashdrafter/clashdrafter.html#how-the-picker-chooses-a-card",
+    "href": "projects/clashdrafter/clashdrafter.html#how-the-picker-chooses-a-card",
+    "title": "Clash Royale Drafting Neural Net",
+    "section": "How the picker chooses a card",
+    "text": "How the picker chooses a card\nOn each turn, the command-line picker creates a hypothetical draft state for every legal pick by moving the candidate card from the pool into the current player’s deck. It scores those states in one batched inference call and recommends the card with the highest score. I also experimented with a shallow search that considers the opponent’s next response. The interface supports both human-versus-model and model-versus-model drafts."
   },
   {
-    "objectID": "projects/bicopter/bicopter.html#restrained-system-test",
-    "href": "projects/bicopter/bicopter.html#restrained-system-test",
-    "title": "Underactuated Bicopter",
-    "section": "Restrained system test",
-    "text": "Restrained system test\n\nThe restrained prototype demonstrated radio-commanded thrust vectoring and closed-loop feedback on the full two-rotor system. After this test, I made a new prototype with the routing PCB. The PCB worked, but unfortunately I killed some ESC’s when switching to DShot600 for faster ESC control. I still have yet to test new ESC’s."
+    "objectID": "projects/clashdrafter/clashdrafter.html#result",
+    "href": "projects/clashdrafter/clashdrafter.html#result",
+    "title": "Clash Royale Drafting Neural Net",
+    "section": "Result",
+    "text": "Result\nIn a blind comparison after the feature updates, we rated the model’s picks about as highly as our own. The comparison measured how sound the picks looked to us. Measuring their effect on win rate would require playing out the resulting decks."
+  },
+  {
+    "objectID": "projects/balancingrobot/balancingrobot.html",
+    "href": "projects/balancingrobot/balancingrobot.html",
+    "title": "Balancing Robot Without a Gyroscope",
+    "section": "",
+    "text": "I built a balancing robot with parts from a SparkFun Arduino Uno kit. A downward-facing ultrasonic sensor measures the distance to the floor, which I convert into an estimate of tilt. An inner feedback loop keeps the robot upright, while an outer loop adjusts the target angle to reduce drift. The robot could balance continuously while the battery had sufficient charge, adapt to inclined surfaces, and drive through Bluetooth commands.\nRead my build guide on Instructables\nThe guide covers the assembly, wiring, control code, and tuning."
+  },
+  {
+    "objectID": "projects/balancingrobot/balancingrobot.html#overview",
+    "href": "projects/balancingrobot/balancingrobot.html#overview",
+    "title": "Balancing Robot Without a Gyroscope",
+    "section": "",
+    "text": "I built a balancing robot with parts from a SparkFun Arduino Uno kit. A downward-facing ultrasonic sensor measures the distance to the floor, which I convert into an estimate of tilt. An inner feedback loop keeps the robot upright, while an outer loop adjusts the target angle to reduce drift. The robot could balance continuously while the battery had sufficient charge, adapt to inclined surfaces, and drive through Bluetooth commands.\nRead my build guide on Instructables\nThe guide covers the assembly, wiring, control code, and tuning."
   },
   {
     "objectID": "index.html",
@@ -196,53 +210,88 @@
     "text": "Result\nThe finished game lets players walk around spherical planets and jump between them. Building the camera and movement math together gave me a way to see how coordinate changes, projections, and rotation matrices affect what the player sees and how the controls feel."
   },
   {
-    "objectID": "projects/clashdrafter/clashdrafter.html",
-    "href": "projects/clashdrafter/clashdrafter.html",
-    "title": "Clash Royale Drafting Neural Net",
+    "objectID": "projects/bicopter/bicopter.html",
+    "href": "projects/bicopter/bicopter.html",
+    "title": "Underactuated Bicopter",
     "section": "",
-    "text": "I led a three-person team building a neural network to recommend card picks in Clash Royale’s Mega Draft mode. In Mega Draft, two players build their decks from a shared pool. Every pick changes both the decks and the cards available on later turns. I wanted the picker to evaluate a card in the context of the two decks and the remaining pool.\nView the project repository on GitHub"
+    "text": "I built a bicopter prototype to explore whether two motors could control both the magnitude and direction of thrust. Each rotor has a hinged propeller assembly. By varying motor torque in sync with the rotor’s angular position, I could tilt the rotor’s thrust direction without a separate tilt actuator. I designed and 3D printed the rotors and structural components, wrote the control firmware in C++, and designed a custom PCB in KiCad.\nView the project repository on GitHub"
   },
   {
-    "objectID": "projects/clashdrafter/clashdrafter.html#overview",
-    "href": "projects/clashdrafter/clashdrafter.html#overview",
-    "title": "Clash Royale Drafting Neural Net",
+    "objectID": "projects/bicopter/bicopter.html#overview",
+    "href": "projects/bicopter/bicopter.html#overview",
+    "title": "Underactuated Bicopter",
     "section": "",
-    "text": "I led a three-person team building a neural network to recommend card picks in Clash Royale’s Mega Draft mode. In Mega Draft, two players build their decks from a shared pool. Every pick changes both the decks and the cards available on later turns. I wanted the picker to evaluate a card in the context of the two decks and the remaining pool.\nView the project repository on GitHub"
+    "text": "I built a bicopter prototype to explore whether two motors could control both the magnitude and direction of thrust. Each rotor has a hinged propeller assembly. By varying motor torque in sync with the rotor’s angular position, I could tilt the rotor’s thrust direction without a separate tilt actuator. I designed and 3D printed the rotors and structural components, wrote the control firmware in C++, and designed a custom PCB in KiCad.\nView the project repository on GitHub"
   },
   {
-    "objectID": "projects/clashdrafter/clashdrafter.html#command-line-demo",
-    "href": "projects/clashdrafter/clashdrafter.html#command-line-demo",
-    "title": "Clash Royale Drafting Neural Net",
-    "section": "Command-line demo",
-    "text": "Command-line demo"
+    "objectID": "projects/bicopter/bicopter.html#rotor-assembly-cad",
+    "href": "projects/bicopter/bicopter.html#rotor-assembly-cad",
+    "title": "Underactuated Bicopter",
+    "section": "Rotor assembly CAD",
+    "text": "Rotor assembly CAD\nI designed the rotor assembly around a hinged propeller mount. The CAD render shows the central pivot and the mounting tabs on either side. The hinge allows the propeller assembly to tilt relative to the motor’s rotation axis. By varying motor torque at a particular point in each revolution, the controller can use that freedom of motion to steer the thrust.\n\n\n\nCAD render of the hinged rotor assembly."
   },
   {
-    "objectID": "projects/clashdrafter/clashdrafter.html#collecting-and-preparing-battle-data",
-    "href": "projects/clashdrafter/clashdrafter.html#collecting-and-preparing-battle-data",
-    "title": "Clash Royale Drafting Neural Net",
-    "section": "Collecting and preparing battle data",
-    "text": "Collecting and preparing battle data\nI built an asynchronous Python crawler using asyncio and aiohttp. Starting from a ranked clan, its workers fetched member battle logs through the Clash Royale API, filtered for draft battles, and discovered new clans through opponents. SQLite tracked the crawler’s progress and stored the battle records. A key based on the battle timestamp and sorted player tags prevented the same battle from being stored twice when it appeared in multiple logs.\nI represented decks as binary vectors, with one entry per card, and packed those vectors into SQLite blobs for storage. The completed-deck model learned from a signed target derived from tower health. Swapping the two decks and negating the target gave the model another example of the same matchup from the opposite perspective."
+    "objectID": "projects/bicopter/bicopter.html#single-rotor-thrust-vectoring",
+    "href": "projects/bicopter/bicopter.html#single-rotor-thrust-vectoring",
+    "title": "Underactuated Bicopter",
+    "section": "Single-rotor thrust vectoring",
+    "text": "Single-rotor thrust vectoring\n\nThe controller uses a magnetic rotary encoder to track the rotor through each revolution. It times the torque modulation to the rotor angle so the hinged assembly tilts in the commanded direction. This makes feedback timing important: the controller needs a current angle estimate to apply the correction at the intended point in the rotation."
   },
   {
-    "objectID": "projects/clashdrafter/clashdrafter.html#neural-network-design",
-    "href": "projects/clashdrafter/clashdrafter.html#neural-network-design",
-    "title": "Clash Royale Drafting Neural Net",
-    "section": "Neural network design",
-    "text": "Neural network design\n\nScoring completed decks\nI trained a PyTorch model with a shared deck encoder. The same network converts each deck’s card vector into a 64-dimensional embedding. A multilayer perceptron takes the two embeddings and predicts a signed matchup score. I trained this version with mean squared error against the tower-health target.\n\n\nScoring a draft in progress\nFor live picks, I built a model that takes the current picker’s deck, the opponent’s deck, the remaining pool, and the draft stage. One version encoded the three card sets as 116-entry binary vectors and the stage as a nine-entry one-hot vector, for 357 inputs. The stage gives the model information about how far along the draft is, while the pool tells it what options remain. In later iterations, I added features describing elixir costs and the distribution of card types in a deck."
+    "objectID": "projects/bicopter/bicopter.html#flight-controller-and-rotor-controller",
+    "href": "projects/bicopter/bicopter.html#flight-controller-and-rotor-controller",
+    "title": "Underactuated Bicopter",
+    "section": "Flight controller and rotor controller",
+    "text": "Flight controller and rotor controller\nI used two Teensy microcontrollers so the rotor feedback loop could run faster than the main flight-control loop. The primary Teensy runs a modified version of dRehmFlight with Madgwick attitude estimation and CRSF support for radio input. It sends throttle, roll, pitch, and yaw outputs over a framed serial link to the second Teensy. The second controller reads the rotor encoders and translates those outputs into motor commands for the two rotors.\nMy initial rotor feedback loop ran at about 500 Hz and was largely limited by communication with the AS5600 encoders over I²C. I switched to MT6835 encoders over SPI and moved rotor processing onto a dedicated Teensy. The rotor loop then ran above 5 kHz while the main flight-control loop continued at about 2 kHz.\n\nHow the motor mixing works\nBoth motors use the same throttle baseline \\(T\\) (thro_des). The mixer combines the roll output \\(R\\) and yaw output \\(Y\\) with opposite yaw signs on the two rotors. It uses the pitch output \\(P\\) as the other component when calculating each rotor’s modulation phase.\n\\[\n\\phi_0 = \\operatorname{atan2}(P, R-Y),\n\\qquad\n\\phi_1 = \\operatorname{atan2}(P, R+Y).\n\\]\nLet \\(n_0\\) and \\(n_1\\) be the encoder counts, \\(k=0.00153398078\\) radians per count, and \\(A_0\\) and \\(A_1\\) be the modulation amplitudes (PID_total0 and PID_total1). The feed-forward terms are\n\\[\n\\begin{aligned}\nu_0 &= T - A_0\\sin(kn_0 + 4.95 + \\phi_0),\\\\\nu_1 &= T - A_1\\sin(kn_1 + 4.40 + \\phi_1).\n\\end{aligned}\n\\]\nThe encoder term makes the correction repeat once per revolution. The fixed phase offsets are specific to each rotor, while the \\(\\operatorname{atan2}\\) terms shift the correction as the pitch, roll, and yaw demands change."
   },
   {
-    "objectID": "projects/clashdrafter/clashdrafter.html#how-the-picker-chooses-a-card",
-    "href": "projects/clashdrafter/clashdrafter.html#how-the-picker-chooses-a-card",
-    "title": "Clash Royale Drafting Neural Net",
-    "section": "How the picker chooses a card",
-    "text": "How the picker chooses a card\nOn each turn, the command-line picker creates a hypothetical draft state for every legal pick by moving the candidate card from the pool into the current player’s deck. It scores those states in one batched inference call and recommends the card with the highest score. I also experimented with a shallow search that considers the opponent’s next response. The interface supports both human-versus-model and model-versus-model drafts."
+    "objectID": "projects/bicopter/bicopter.html#custom-breakout-pcb",
+    "href": "projects/bicopter/bicopter.html#custom-breakout-pcb",
+    "title": "Underactuated Bicopter",
+    "section": "Custom breakout PCB",
+    "text": "Custom breakout PCB\nI designed a Teensy 4.0 breakout board in KiCad to organize the rotor-controller wiring and make the encoder and controller connections easier to test. After the restrained system tests, I simplified the PCB layout.\n\n\n\nRouting render of the simplified breakout board.\n\n\n\n\n\nPartially assembled breakout board."
   },
   {
-    "objectID": "projects/clashdrafter/clashdrafter.html#result",
-    "href": "projects/clashdrafter/clashdrafter.html#result",
-    "title": "Clash Royale Drafting Neural Net",
+    "objectID": "projects/bicopter/bicopter.html#restrained-system-test",
+    "href": "projects/bicopter/bicopter.html#restrained-system-test",
+    "title": "Underactuated Bicopter",
+    "section": "Restrained system test",
+    "text": "Restrained system test\n\nThe restrained prototype demonstrated radio-commanded thrust vectoring and closed-loop feedback on the full two-rotor system. After this test, I made a new prototype with the routing PCB. The PCB worked, but unfortunately I killed some ESC’s when switching to DShot600 for faster ESC control. I still have yet to test new ESC’s."
+  },
+  {
+    "objectID": "projects/cvblaster/cvblaster.html",
+    "href": "projects/cvblaster/cvblaster.html",
+    "title": "Computer Vision Triggered Nerf Blaster",
+    "section": "",
+    "text": "I built a computer vision system that detects moving targets and times a Nerf blaster to fire as they pass through a fixed aiming point. A Raspberry Pi 2 runs a COCO-trained YOLO model, and Python code estimates the target’s motion from successive detections. I built the project independently, connecting the detection software to the blaster’s firing mechanism."
+  },
+  {
+    "objectID": "projects/cvblaster/cvblaster.html#overview",
+    "href": "projects/cvblaster/cvblaster.html#overview",
+    "title": "Computer Vision Triggered Nerf Blaster",
+    "section": "",
+    "text": "I built a computer vision system that detects moving targets and times a Nerf blaster to fire as they pass through a fixed aiming point. A Raspberry Pi 2 runs a COCO-trained YOLO model, and Python code estimates the target’s motion from successive detections. I built the project independently, connecting the detection software to the blaster’s firing mechanism."
+  },
+  {
+    "objectID": "projects/cvblaster/cvblaster.html#firing-demo",
+    "href": "projects/cvblaster/cvblaster.html#firing-demo",
+    "title": "Computer Vision Triggered Nerf Blaster",
+    "section": "Firing demo",
+    "text": "Firing demo\n\nWatch the demo on YouTube"
+  },
+  {
+    "objectID": "projects/cvblaster/cvblaster.html#predicting-when-to-fire",
+    "href": "projects/cvblaster/cvblaster.html#predicting-when-to-fire",
+    "title": "Computer Vision Triggered Nerf Blaster",
+    "section": "Predicting when to fire",
+    "text": "Predicting when to fire\nObject detection ran at about two to three frames per second on the Raspberry Pi. I estimated target velocity over several frames and accounted for dart travel time to predict when the target would reach the aiming point. As new detections arrived, the code revised or canceled pending shots when the estimated timing changed.\nThe blaster stayed aimed in one direction while the software controlled when it fired. A relay controlled the solenoid valve for the pneumatic firing mechanism."
+  },
+  {
+    "objectID": "projects/cvblaster/cvblaster.html#result",
+    "href": "projects/cvblaster/cvblaster.html#result",
+    "title": "Computer Vision Triggered Nerf Blaster",
     "section": "Result",
-    "text": "Result\nIn a blind comparison after the feature updates, we rated the model’s picks about as highly as our own. The comparison measured how sound the picks looked to us. Measuring their effect on win rate would require playing out the resulting decks."
+    "text": "Result\nIn testing, the system hit moving targets up to about 20 feet away. Combining the detections with motion prediction let the software account for the delay between seeing a target and the dart reaching it."
   },
   {
     "objectID": "projects/maglev/maglev.html",

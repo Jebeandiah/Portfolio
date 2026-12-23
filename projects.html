@@ -85,9 +85,9 @@ ul.task-list li input[type="checkbox"] {
     }
 
     const options = {
-      valueNames: ['listing-date','listing-title','listing-author','listing-image','listing-description',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-file-modified-sort'] }],
+      valueNames: ['listing-date','listing-title','listing-author','listing-image','listing-description','listing-categories',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-file-modified-sort'] }],
       
-      searchColumns: ["listing-date","listing-title","listing-author","listing-image","listing-description"],
+      searchColumns: ["listing-date","listing-title","listing-author","listing-image","listing-description","listing-categories"],
     };
 
     window['quarto-listings'] = window['quarto-listings'] || {};
@@ -174,9 +174,9 @@ window.Quarto = {
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
         
-    </div>
+    <h5 class="quarto-listing-category-title">Categories</h5><div class="quarto-listing-category category-default"><div class="category" data-category="">All <span class="quarto-category-count">(9)</span></div><div class="category" data-category="Q29tcHV0ZXIlMjBHcmFwaGljcw==">Computer Graphics <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Q29tcHV0ZXIlMjBWaXNpb24=">Computer Vision <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Q29udHJvbHM=">Controls <span class="quarto-category-count">(4)</span></div><div class="category" data-category="Q291cnNld29yaw==">Coursework <span class="quarto-category-count">(1)</span></div><div class="category" data-category="RGF0YSUyMEVuZ2luZWVyaW5n">Data Engineering <span class="quarto-category-count">(1)</span></div><div class="category" data-category="RW1iZWRkZWQlMjBTeXN0ZW1z">Embedded Systems <span class="quarto-category-count">(5)</span></div><div class="category" data-category="RlBHQQ==">FPGA <span class="quarto-category-count">(2)</span></div><div class="category" data-category="RnVsbC1TdGFjayUyMERldmVsb3BtZW50">Full-Stack Development <span class="quarto-category-count">(1)</span></div><div class="category" data-category="R2FtZSUyMERldmVsb3BtZW50">Game Development <span class="quarto-category-count">(2)</span></div><div class="category" data-category="TGluZWFyJTIwQWxnZWJyYQ==">Linear Algebra <span class="quarto-category-count">(1)</span></div><div class="category" data-category="TWFjaGluZSUyMExlYXJuaW5n">Machine Learning <span class="quarto-category-count">(1)</span></div><div class="category" data-category="UGh5c2ljcyUyMFNpbXVsYXRpb24=">Physics Simulation <span class="quarto-category-count">(1)</span></div><div class="category" data-category="UG9zdGdyZVNRTA==">PostgreSQL <span class="quarto-category-count">(1)</span></div><div class="category" data-category="UHl0aG9u">Python <span class="quarto-category-count">(2)</span></div><div class="category" data-category="UHlUb3JjaA==">PyTorch <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Um9ib3RpY3M=">Robotics <span class="quarto-category-count">(2)</span></div></div></div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
@@ -215,6 +215,15 @@ window.Quarto = {
 <h3 class="no-anchor listing-title">
 <a href="./projects/maglev/maglev.html" class="no-external">Magnetic Levitator</a>
 </h3>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('RlBHQQ=='); return false;">FPGA</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('Q29udHJvbHM='); return false;">Controls</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('RW1iZWRkZWQlMjBTeXN0ZW1z'); return false;">Embedded Systems</div>
+
+</div>
 <div class="delink listing-description"><a href="./projects/maglev/maglev.html" class="no-external">
 I built a magnetic levitator that suspends a permanent magnet beneath an electromagnet. An FPGA estimates the magnet’s position from Hall sensor readings and adjusts the…
 </a></div>
@@ -237,6 +246,15 @@ Dec 8, 2026
 <h3 class="no-anchor listing-title">
 <a href="./projects/e155/e155.html" class="no-external">FPGA/Embedded Software Course</a>
 </h3>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('Q291cnNld29yaw=='); return false;">Coursework</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('RlBHQQ=='); return false;">FPGA</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('RW1iZWRkZWQlMjBTeXN0ZW1z'); return false;">Embedded Systems</div>
+
+</div>
 <div class="delink listing-description"><a href="./projects/e155/e155.html" class="no-external">
 In E155 (Microprocessor-Based Systems) at Harvey Mudd, I designed FPGA logic in SystemVerilog and wrote embedded firmware in C for an STM32. In the labs, I built a keypad…
 </a></div>
@@ -259,6 +277,15 @@ Dec 5, 2026
 <h3 class="no-anchor listing-title">
 <a href="./projects/clashdrafter/clashdrafter.html" class="no-external">Clash Royale Drafting Neural Net</a>
 </h3>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('TWFjaGluZSUyMExlYXJuaW5n'); return false;">Machine Learning</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('UHl0aG9u'); return false;">Python</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('UHlUb3JjaA=='); return false;">PyTorch</div>
+
+</div>
 <div class="delink listing-description"><a href="./projects/clashdrafter/clashdrafter.html" class="no-external">
 I led a three-person team building a neural network to recommend card picks in Clash Royale’s Mega Draft mode. In Mega Draft, two players build their decks from a shared…
 </a></div>
@@ -281,6 +308,15 @@ Oct 8, 2026
 <h3 class="no-anchor listing-title">
 <a href="./projects/valotracker/valotracker.html" class="no-external">Valorant Stat Tracker</a>
 </h3>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('RnVsbC1TdGFjayUyMERldmVsb3BtZW50'); return false;">Full-Stack Development</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('RGF0YSUyMEVuZ2luZWVyaW5n'); return false;">Data Engineering</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('UG9zdGdyZVNRTA=='); return false;">PostgreSQL</div>
+
+</div>
 <div class="delink listing-description"><a href="./projects/valotracker/valotracker.html" class="no-external">
 I built a Valorant stats tracker to answer a question that an overall win rate tends to hide. On which maps and agents do I win more often on attack or defense? Enter a Riot…
 </a></div>
@@ -293,7 +329,7 @@ Jul 20, 2026
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="4" data-categories="R2FtZSUyMERldmVsb3BtZW50JTJDUGh5c2ljcyUyMFNpbXVsYXRpb24lMkNNdWx0aXBsYXllcg==" data-listing-date-sort="1758351600000" data-listing-file-modified-sort="1797936591462" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="546">
+<div class="quarto-post image-right" data-index="4" data-categories="R2FtZSUyMERldmVsb3BtZW50JTJDUGh5c2ljcyUyMFNpbXVsYXRpb24lMkNDb250cm9scw==" data-listing-date-sort="1758351600000" data-listing-file-modified-sort="1797984445009" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="546">
 <div class="thumbnail"><a href="./projects/vehiclegame/vehiclegame.html" class="no-external">
 
 <img loading="lazy" src="./projects/vehiclegame/images/thumbnail.png" class="thumbnail-image">
@@ -303,6 +339,15 @@ Jul 20, 2026
 <h3 class="no-anchor listing-title">
 <a href="./projects/vehiclegame/vehiclegame.html" class="no-external">Multiplayer Vehicle Combat and Building Game</a>
 </h3>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('R2FtZSUyMERldmVsb3BtZW50'); return false;">Game Development</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('UGh5c2ljcyUyMFNpbXVsYXRpb24='); return false;">Physics Simulation</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('Q29udHJvbHM='); return false;">Controls</div>
+
+</div>
 <div class="delink listing-description"><a href="./projects/vehiclegame/vehiclegame.html" class="no-external">
 I led a team of five developers building a multiplayer game in Unity where players design vehicles from interchangeable modules, then spawn and drive those vehicles in…
 </a></div>
@@ -325,6 +370,15 @@ Sep 20, 2025
 <h3 class="no-anchor listing-title">
 <a href="./projects/3dgame/3dgame.html" class="no-external">3D Python Game</a>
 </h3>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('R2FtZSUyMERldmVsb3BtZW50'); return false;">Game Development</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('Q29tcHV0ZXIlMjBHcmFwaGljcw=='); return false;">Computer Graphics</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('TGluZWFyJTIwQWxnZWJyYQ=='); return false;">Linear Algebra</div>
+
+</div>
 <div class="delink listing-description"><a href="./projects/3dgame/3dgame.html" class="no-external">
 For an open-ended linear algebra project, I worked on a team of four to build a 3D game where the player walks around small planets and jumps between them. I implemented…
 </a></div>
@@ -347,6 +401,15 @@ May 5, 2025
 <h3 class="no-anchor listing-title">
 <a href="./projects/bicopter/bicopter.html" class="no-external">Underactuated Bicopter</a>
 </h3>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('Um9ib3RpY3M='); return false;">Robotics</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('Q29udHJvbHM='); return false;">Controls</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('RW1iZWRkZWQlMjBTeXN0ZW1z'); return false;">Embedded Systems</div>
+
+</div>
 <div class="delink listing-description"><a href="./projects/bicopter/bicopter.html" class="no-external">
 I built a bicopter prototype to explore whether two motors could control both the magnitude and direction of thrust. Each rotor has a hinged propeller assembly. By varying…
 </a></div>
@@ -355,6 +418,68 @@ I built a bicopter prototype to explore whether two motors could control both th
 <a href="./projects/bicopter/bicopter.html" class="no-external">
 <div class="listing-date">
 Jul 5, 2024
+</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="7" data-categories="Um9ib3RpY3MlMkNDb250cm9scyUyQ0VtYmVkZGVkJTIwU3lzdGVtcw==" data-listing-date-sort="1678863600000" data-listing-file-modified-sort="1797984291361" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="93">
+<div class="thumbnail"><a href="./projects/balancingrobot/balancingrobot.html" class="no-external">
+
+<img loading="lazy" src="./projects/balancingrobot/images/thumbnail.jpg" class="thumbnail-image">
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./projects/balancingrobot/balancingrobot.html" class="no-external">Balancing Robot Without a Gyroscope</a>
+</h3>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('Um9ib3RpY3M='); return false;">Robotics</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('Q29udHJvbHM='); return false;">Controls</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('RW1iZWRkZWQlMjBTeXN0ZW1z'); return false;">Embedded Systems</div>
+
+</div>
+<div class="delink listing-description"><a href="./projects/balancingrobot/balancingrobot.html" class="no-external">
+<p>An Arduino balancing robot that estimates tilt from an ultrasonic sensor and uses cascading feedback control.</p>
+</a></div>
+</div>
+<div class="metadata">
+<a href="./projects/balancingrobot/balancingrobot.html" class="no-external">
+<div class="listing-date">
+Mar 15, 2023
+</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="8" data-categories="Q29tcHV0ZXIlMjBWaXNpb24lMkNQeXRob24lMkNFbWJlZGRlZCUyMFN5c3RlbXM=" data-listing-date-sort="1649574000000" data-listing-file-modified-sort="1797984192033" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="191">
+<div class="thumbnail"><a href="./projects/cvblaster/cvblaster.html" class="no-external">
+
+<img loading="lazy" src="./projects/cvblaster/images/thmbnail.jpg" class="thumbnail-image">
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./projects/cvblaster/cvblaster.html" class="no-external">Computer Vision Triggered Nerf Blaster</a>
+</h3>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('Q29tcHV0ZXIlMjBWaXNpb24='); return false;">Computer Vision</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('UHl0aG9u'); return false;">Python</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('RW1iZWRkZWQlMjBTeXN0ZW1z'); return false;">Embedded Systems</div>
+
+</div>
+<div class="delink listing-description"><a href="./projects/cvblaster/cvblaster.html" class="no-external">
+<p>A Raspberry Pi project that uses object detection and motion prediction to time a foam-dart blaster.</p>
+</a></div>
+</div>
+<div class="metadata">
+<a href="./projects/cvblaster/cvblaster.html" class="no-external">
+<div class="listing-date">
+Apr 10, 2022
 </div>
 </a>
 </div>
