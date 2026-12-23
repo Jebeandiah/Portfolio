@@ -3,7 +3,7 @@ title: "Multiplayer Vehicle Combat and Building Game"
 # description: "A Unity multiplayer prototype where players assemble modular hover vehicles and drive them in a shared physics simulation."
 date: "2025-09-20"
 published-title: "Date"
-categories: [Game Development, Physics Simulation, Multiplayer]
+categories: [Game Development, Physics Simulation, Controls]
 image: images/thumbnail.png
 ---
 

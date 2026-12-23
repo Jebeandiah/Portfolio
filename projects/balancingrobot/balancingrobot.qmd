@@ -1,0 +1,18 @@
+---
+title: "Balancing Robot Without a Gyroscope"
+description: "An Arduino balancing robot that estimates tilt from an ultrasonic sensor and uses cascading feedback control."
+date: "2023-03-15"
+published-title: "Date"
+categories: [Robotics, Controls, Embedded Systems]
+image: images/thumbnail.jpg
+---
+
+## Overview
+
+I built a balancing robot with parts from a SparkFun Arduino Uno kit. A downward-facing ultrasonic sensor measures the distance to the floor, which I convert into an estimate of tilt. An inner feedback loop keeps the robot upright, while an outer loop adjusts the target angle to reduce drift. The robot could balance continuously while the battery had sufficient charge, adapt to inclined surfaces, and drive through Bluetooth commands.
+
+[Read my build guide on Instructables](https://www.instructables.com/SparkFun-Inventor-Balancing-Robot-BRobot)
+
+The guide covers the assembly, wiring, control code, and tuning.
+
+{{< video https://www.youtube.com/embed/yDLIZOnozsQ title="Ultrasonic balancing robot demo" aspect-ratio="9x16" width="320" >}}

@@ -1,0 +1,28 @@
+---
+title: "Computer Vision Triggered Nerf Blaster"
+description: "A Raspberry Pi project that uses object detection and motion prediction to time a foam-dart blaster."
+date: "2022-04-10"
+published-title: "Date"
+categories: [Computer Vision, Python, Embedded Systems]
+image: images/thmbnail.jpg
+---
+
+## Overview
+
+I built a computer vision system that detects moving targets and times a Nerf blaster to fire as they pass through a fixed aiming point. A Raspberry Pi 2 runs a COCO-trained YOLO model, and Python code estimates the target’s motion from successive detections. I built the project independently, connecting the detection software to the blaster’s firing mechanism.
+
+## Firing demo
+
+{{< video https://www.youtube.com/embed/BVlCLnSx-WU title="Computer vision triggered Nerf blaster demo" aspect-ratio="9x16" width="320" >}}
+
+[Watch the demo on YouTube](https://youtube.com/shorts/BVlCLnSx-WU)
+
+## Predicting when to fire
+
+Object detection ran at about two to three frames per second on the Raspberry Pi. I estimated target velocity over several frames and accounted for dart travel time to predict when the target would reach the aiming point. As new detections arrived, the code revised or canceled pending shots when the estimated timing changed.
+
+The blaster stayed aimed in one direction while the software controlled when it fired. A relay controlled the solenoid valve for the pneumatic firing mechanism.
+
+## Result
+
+In testing, the system hit moving targets up to about 20 feet away. Combining the detections with motion prediction let the software account for the delay between seeing a target and the dart reaching it.

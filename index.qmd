@@ -1,6 +1,6 @@
 ---
 title: "Ben Lertwachara"
-image: images/headshot.jpg
+image: images/headshot.png
 about:
   id: profile
   template: jolla
